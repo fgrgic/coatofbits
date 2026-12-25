@@ -1,4 +1,5 @@
 node_modules/
 dist/
+packages/coatofbits/README.md
 .env
 .DS_Store

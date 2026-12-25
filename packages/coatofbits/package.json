@@ -36,7 +36,7 @@
 	"scripts": {
 		"generate": "bun scripts/generate.ts",
 		"build": "bun run generate && bun build src/index.ts --outdir dist --target browser --external hextimator && tsc -p tsconfig.build.json",
-		"prepublishOnly": "bun run build"
+		"prepack": "bun run build && cp ../../README.md ."
 	},
 	"dependencies": {
 		"hextimator": "0.16.0"
