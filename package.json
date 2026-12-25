@@ -1,0 +1,19 @@
+{
+	"name": "coatofbits-monorepo",
+	"private": true,
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"build": "bun run --filter coatofbits build",
+		"preview": "bun packages/coatofbits/preview/server.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit -p packages/coatofbits",
+		"lint": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.0.0",
+		"@types/bun": "latest",
+		"typescript": "^5.0.0"
+	}
+}

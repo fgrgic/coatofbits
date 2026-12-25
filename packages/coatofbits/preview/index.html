@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coat of bits · artwork preview</title>
+<style>
+*{box-sizing:border-box}
+body{background:#17161b;color:#f8eed9;margin:0 auto;padding:32px 4vw 80px;max-width:1450px;font:15px system-ui}
+header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #44404a;margin-bottom:24px;padding-bottom:18px}
+h1,h2{font:normal 36px Georgia,serif;margin:0}
+h2{font-size:25px;margin:36px 0 16px}
+small,label,figcaption,header span{font:13px monospace;color:#c6bbac}
+label{flex:1}
+select,button{background:#2b292f;color:inherit;border:1px solid #514d55;padding:9px;border-radius:5px;font:14px system-ui;cursor:pointer}
+select{display:block;color:white;width:100%;margin-top:7px;min-width:120px}
+button:hover,button[aria-pressed=true]{border-color:#e9ba73;color:#ffdc9f}
+canvas{image-rendering:pixelated;display:block;margin:auto}
+#stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:24px}
+figure{margin:0;background:#242229;border-radius:6px;overflow:hidden}
+figcaption{text-align:center;padding:12px}
+.grid canvas{width:128px;margin-bottom:8px}
+#stage canvas{width:100%}
+#stage figure:first-child canvas{background:repeating-conic-gradient(#2c2a32 0 25%,#333139 0 50%) 0/10% 10%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px}
+.grid button{font:13px monospace;padding:8px;overflow-wrap:anywhere}
+#colors{margin:18px 0}
+i{display:inline-block;width:18px;height:18px;vertical-align:middle;border:1px solid #ffffff44;margin-right:6px}
+#error{color:#ffa59a}
+</style>
+<header><h1>coat of bits <span>/ artwork preview</span></h1><small id="status">Loading artwork…</small></header>
+<p id="error" role="alert"></p>
+<div class="row" id="controls"></div>
+<div class="row" id="colors"></div>
+<div class="row"><button type="button" id="invert">Invert field</button><button type="button" id="shuffle">Shuffle design</button><button type="button" id="show-name" aria-pressed="true">Show name</button><button type="button" id="crop">Crop · Square</button><small>Actual size</small><div id="native"></div></div>
+<div id="stage"></div>
+<h2>Patterns</h2><div class="grid" id="patterns"></div>
+<h2>Layer combinations</h2><div class="grid" id="layers"></div>
+<script type="module" src="/preview.js"></script>
+</html>

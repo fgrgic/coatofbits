@@ -1,0 +1,44 @@
+{
+	"name": "coatofbits",
+	"version": "0.1.0",
+	"description": "Pixel art crests, wallpapers and terminal shields from any text or color.",
+	"keywords": [
+		"heraldry",
+		"crest",
+		"pixel-art",
+		"identicon",
+		"avatar",
+		"wallpaper",
+		"terminal"
+	],
+	"homepage": "https://coatofbits.com",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/fgrgic/coatofbits.git",
+		"directory": "packages/coatofbits"
+	},
+	"author": "fgrgic",
+	"license": "MIT",
+	"type": "module",
+	"sideEffects": false,
+	"engines": {
+		"node": ">=18.3.0"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"generate": "bun scripts/generate.ts",
+		"build": "bun run generate && bun build src/index.ts --outdir dist --target browser --external hextimator && tsc -p tsconfig.build.json",
+		"prepublishOnly": "bun run build"
+	},
+	"dependencies": {
+		"hextimator": "0.16.0"
+	}
+}
