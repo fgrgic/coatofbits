@@ -5,6 +5,6 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**", "!**/src/art.json"]
+		"includes": ["**", "!**/src/art.json", "!.changeset/*.md"]
 	}
 }

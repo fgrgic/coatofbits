@@ -1,0 +1,13 @@
+name: changeset check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  changeset-check:
+    permissions:
+      contents: read
+    uses: fgrgic/workflows/.github/workflows/changeset-check.yaml@v1
+    with:
+      paths: "^packages/"
