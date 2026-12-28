@@ -1,5 +1,12 @@
 # coatofbits
 
+## 0.1.3
+
+### Patch Changes
+
+- 27f4e93: Add more variance to palette generation by using harmonies (analogue, monochrome, complementary, etc.)
+- cf10cc6: Replace dart, dynamite and tiara with acorn, bomb and gem. Refine flame, sickle, slingshot and thunder.
+
 ## 0.1.2
 
 ### Patch Changes
