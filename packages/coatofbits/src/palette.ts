@@ -22,18 +22,17 @@ export const defaultVariance: Variance = {
 	inkChroma: 0.0478,
 };
 
-function harmonyFor(roll: number) {
-	if (roll < 0.1) return { name: "Triadic", shadow: 120, highlight: -120 };
-	if (roll < 0.2)
-		return { name: "Split complementary", shadow: 150, highlight: -150 };
-	if (roll < 0.35) return { name: "Complementary", shadow: 180, highlight: 25 };
-	if (roll < 0.6) return { name: "Monochromatic", shadow: 0, highlight: 0 };
-	return { name: "Analogous", shadow: 25, highlight: -25 };
-}
+const harmonies = [
+	{ name: "Triadic", shadow: 120, highlight: -120 },
+	{ name: "Split complementary", shadow: 150, highlight: -150 },
+	{ name: "Complementary", shadow: 180, highlight: 25 },
+	{ name: "Monochromatic", shadow: 0, highlight: 0 },
+	{ name: "Analogous", shadow: 25, highlight: -25 },
+];
 
 export function randomVariance(random = Math.random) {
 	const pick = (min: number, max: number) => min + random() * (max - min);
-	const harmony = harmonyFor(random());
+	const harmony = harmonies[Math.floor(random() * harmonies.length)];
 	const drift = harmony.shadow === 0 ? 0 : 10;
 	return {
 		harmony: harmony.name,
