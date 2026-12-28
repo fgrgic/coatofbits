@@ -10,8 +10,8 @@ export {
 export {
 	createPalette,
 	defaultVariance,
-	randomVariance,
 	type Variance,
+	varianceFor,
 } from "./palette.js";
 export { png } from "./png.js";
 export { terminal } from "./terminal.js";

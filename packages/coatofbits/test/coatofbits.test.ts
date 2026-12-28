@@ -12,10 +12,11 @@ import {
 	designFor,
 	parts,
 	png,
-	randomVariance,
 	terminal,
+	varianceFor,
 	wallpaper,
 } from "../src/index.js";
+import { randomVariance } from "../src/palette.js";
 import { sha256 } from "../src/sha256.js";
 
 test("each field has a distinct two-color design at shield size", () => {
@@ -139,7 +140,10 @@ test("any text gives a repeatable color and design", () => {
 		expect(color).toMatch(/^#[0-9a-f]{6}$/);
 		expect(colorFor(text)).toBe(color);
 		expect(designFor(text)).toBe(designFor(text));
-		expect(crest(designFor(text), createPalette(color))).toHaveLength(1024);
+		const icon = crest(designFor(text), createPalette(color));
+		expect(icon).toHaveLength(1024);
+		const replay = createPalette(color, varianceFor(color));
+		expect(crest(designFor(text), replay)).toEqual(icon);
 	}
 	expect(designFor("#EB6039")).toBe(designFor("eb6039"));
 });
