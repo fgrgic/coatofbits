@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
+import { convertColor, parseColor } from "hextimator";
 import { readArtwork } from "../scripts/artwork";
 import { compose, patterns } from "../src/art.js";
 import data from "../src/art.json";
@@ -11,6 +12,7 @@ import {
 	designFor,
 	parts,
 	png,
+	randomVariance,
 	terminal,
 	wallpaper,
 } from "../src/index.js";
@@ -140,6 +142,46 @@ test("any text gives a repeatable color and design", () => {
 		expect(crest(designFor(text), createPalette(color))).toHaveLength(1024);
 	}
 	expect(designFor("#EB6039")).toBe(designFor("eb6039"));
+});
+
+test("seeded palettes repeat and keep the four tones distinct", () => {
+	expect(createPalette("000000")).not.toEqual(createPalette("ffffff"));
+	const colors = [
+		"000000",
+		"ffffff",
+		"888888",
+		"ff0000",
+		"00ff00",
+		"0000ff",
+		...Array.from({ length: 64 }, (_, i) => colorFor(String(i))),
+	];
+	for (const color of colors) {
+		const palette = createPalette(color);
+		expect(createPalette(`#${color.replace("#", "").toUpperCase()}`)).toEqual(
+			palette,
+		);
+		const levels = [
+			palette.ink,
+			palette.shadow,
+			palette.accent,
+			palette.highlight,
+		].map((hex) => convertColor(parseColor(hex), "oklch").l);
+		for (let i = 1; i < levels.length; i++)
+			expect(levels[i] - levels[i - 1]).toBeGreaterThan(0.14);
+	}
+});
+
+test("harmony changes the supporting colors while keeping accent and ink", () => {
+	const palettes = [0.05, 0.15, 0.3, 0.5, 0.9].map((roll) => {
+		const picks = [roll];
+		return createPalette(
+			"eb6039",
+			randomVariance(() => picks.shift() ?? 0.5),
+		);
+	});
+	expect(new Set(palettes.map((p) => p.shadow)).size).toBe(5);
+	expect(new Set(palettes.map((p) => p.accent)).size).toBe(1);
+	expect(new Set(palettes.map((p) => p.ink)).size).toBe(1);
 });
 
 test("invalid input gives a clear error", () => {

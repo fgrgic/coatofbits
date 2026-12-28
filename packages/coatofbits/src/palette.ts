@@ -1,9 +1,11 @@
 import { convertColor, hextimate, type ThemeDefinition } from "hextimator";
 import type { Palette } from "./art.js";
+import { sha256 } from "./sha256.js";
 
 /** Theme knobs picked per crest, so palettes differ even when accents are close. */
 export type Variance = {
 	lightness: number;
+	maxChroma?: number;
 	shadowHue: number;
 	highlightHue: number;
 	inkHue: number;
@@ -20,25 +22,36 @@ export const defaultVariance: Variance = {
 	inkChroma: 0.0478,
 };
 
-const varianceRanges: Record<keyof Variance, [number, number]> = {
-	lightness: [0.6, 0.72],
-	shadowHue: [150, 210],
-	highlightHue: [10, 60],
-	inkHue: [267, 327],
-	inkLightness: [0.206, 0.266],
-	inkChroma: [0.033, 0.063],
-};
+function harmonyFor(roll: number) {
+	if (roll < 0.1) return { name: "Triadic", shadow: 120, highlight: -120 };
+	if (roll < 0.2)
+		return { name: "Split complementary", shadow: 150, highlight: -150 };
+	if (roll < 0.35) return { name: "Complementary", shadow: 180, highlight: 25 };
+	if (roll < 0.6) return { name: "Monochromatic", shadow: 0, highlight: 0 };
+	return { name: "Analogous", shadow: 25, highlight: -25 };
+}
 
-export function randomVariance(random = Math.random): Variance {
-	const pick = ([min, max]: [number, number]) => min + random() * (max - min);
+export function randomVariance(random = Math.random) {
+	const pick = (min: number, max: number) => min + random() * (max - min);
+	const harmony = harmonyFor(random());
+	const drift = harmony.shadow === 0 ? 0 : 10;
 	return {
-		lightness: pick(varianceRanges.lightness),
-		shadowHue: pick(varianceRanges.shadowHue),
-		highlightHue: pick(varianceRanges.highlightHue),
-		inkHue: pick(varianceRanges.inkHue),
-		inkLightness: pick(varianceRanges.inkLightness),
-		inkChroma: pick(varianceRanges.inkChroma),
+		harmony: harmony.name,
+		lightness: pick(0.65, 0.72),
+		maxChroma: pick(0.1, 0.18),
+		shadowHue: harmony.shadow + pick(-drift, drift),
+		highlightHue: harmony.highlight + pick(-drift, drift),
+		inkHue: pick(267, 327),
+		inkLightness: pick(0.206, 0.266),
+		inkChroma: pick(0.033, 0.063),
 	};
+}
+
+export function varianceFor(color: string) {
+	const hex = color.replace("#", "").toLowerCase();
+	const seed = sha256(`${hex}/palette`);
+	let index = 0;
+	return randomVariance(() => seed[index++ % seed.length] / 2 ** 32);
 }
 
 /** A dark purple that drifts a little from pick to pick. */
@@ -65,7 +78,7 @@ function themeFor(variance: Variance): ThemeDefinition {
 		style: {
 			minContrastRatio: 1,
 			baseLightness: variance.lightness,
-			maxChroma: 0.18,
+			maxChroma: variance.maxChroma ?? 0.18,
 		},
 		roles: { base: { generate: "accent" } },
 		tokens: [
@@ -75,8 +88,8 @@ function themeFor(variance: Variance): ThemeDefinition {
 				value: {
 					from: "base",
 					lightness: -0.23,
-					hue: variance.shadowHue,
 					chroma: -0.04,
+					hue: variance.shadowHue,
 				},
 			},
 			{ name: "accent", value: { from: "base" } },
@@ -85,8 +98,8 @@ function themeFor(variance: Variance): ThemeDefinition {
 				value: {
 					from: "base",
 					lightness: 0.24,
-					hue: variance.highlightHue,
 					chroma: -0.06,
+					hue: variance.highlightHue,
 				},
 			},
 		],
@@ -94,15 +107,13 @@ function themeFor(variance: Variance): ThemeDefinition {
 }
 
 /** Builds the four crest colors from a six-digit hex color. */
-export function createPalette(
-	color: string,
-	variance: Variance = defaultVariance,
-): Palette {
+export function createPalette(color: string, variance?: Variance): Palette {
 	if (!/^#?[0-9a-f]{6}$/i.test(color))
 		throw Error("Color must be a six-digit hex value, such as 1b2cc1");
+	const hex = `#${color.replace("#", "")}`;
 	const { ink, shadow, accent, highlight } = hextimate(
-		`#${color.replace("#", "")}`,
-		themeFor(variance),
+		hex,
+		themeFor(variance ?? varianceFor(hex)),
 	).format({
 		as: "object",
 		theme: "light",

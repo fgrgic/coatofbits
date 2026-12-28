@@ -6,6 +6,8 @@ import {
 	fields,
 	roles,
 } from "../src/art.js";
+import { colorFor, designFor } from "../src/design.js";
+import { createPalette, varianceFor } from "../src/palette.js";
 import type { Assets } from "./server";
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -30,8 +32,9 @@ function dropdown(title: string) {
 	select.onchange = () => render();
 	return select;
 }
-const sample = dropdown("Sample"),
-	shield = dropdown("Shield"),
+const seed = $("seed") as HTMLInputElement;
+let palette: ReturnType<typeof createPalette>;
+const shield = dropdown("Shield"),
 	emblem = dropdown("Emblem"),
 	ornament = dropdown("Ornament"),
 	pattern = dropdown("Pattern"),
@@ -68,7 +71,6 @@ function draw(colors: string[]) {
 	return ctx.canvas;
 }
 function crest(s: string, e: string, o: string, p: string) {
-	const palette = data.items[sample.selectedIndex].palette;
 	const pixels = compose(
 		images[`ornaments/${o}`],
 		images[`shields/${s}`],
@@ -81,10 +83,13 @@ function crest(s: string, e: string, o: string, p: string) {
 function wallpaper(icon: string[], accent: boolean) {
 	const full = draw(
 		background(
-			data.items[sample.selectedIndex].palette,
+			palette,
 			icon,
 			accent,
-			data.items[sample.selectedIndex].name,
+			seed.value
+				.toLowerCase()
+				.replace(/[^a-z0-9-]+/g, "-")
+				.slice(0, 100) || undefined,
 			showName ? data.fonts[font.value] : undefined,
 		),
 	);
@@ -94,12 +99,11 @@ function wallpaper(icon: string[], accent: boolean) {
 	return view.canvas;
 }
 function render() {
-	const item = data.items[sample.selectedIndex];
 	$("colors").replaceChildren(
 		...roles.map((role) => {
-			const swatch = node("small", `${role} ${item.palette[role]}`);
+			const swatch = node("small", `${role} ${palette[role]}`);
 			const chip = node("i");
-			chip.style.background = item.palette[role];
+			chip.style.background = palette[role];
 			swatch.prepend(chip);
 			return swatch;
 		}),
@@ -180,10 +184,6 @@ async function load() {
 			.filter((k) => k.startsWith(`${dir}/`) && !k.endsWith("-mask"))
 			.map((k) => k.slice(dir.length + 1))
 			.sort();
-	options(
-		sample,
-		next.items.map(({ name }) => name),
-	);
 	options(shield, list("shields"));
 	options(emblem, list("emblems"));
 	options(ornament, list("ornaments"));
@@ -195,6 +195,7 @@ async function load() {
 	images = decoded;
 	$("error").textContent = "";
 	if (initial) selectDesign();
+	seed.disabled = false;
 	render();
 	const combinations = shield.length * emblem.length * ornament.length;
 	const designs = combinations * (1 + 2 * (fields.length - 1));
@@ -203,8 +204,11 @@ async function load() {
 }
 function selectDesign() {
 	$("error").textContent = "";
-	const [o, s, e, p, flip] =
-		data.items[sample.selectedIndex].design.split(/\s+/);
+	const color = colorFor(seed.value);
+	const variance = varianceFor(color);
+	palette = createPalette(color, variance);
+	$("harmony").textContent = `Harmony · ${variance.harmony}`;
+	const [o, s, e, p, flip] = designFor(seed.value).split(/\s+/);
 	const field = fields[fieldNames.indexOf(p)];
 	if (
 		!field ||
@@ -213,7 +217,7 @@ function selectDesign() {
 		!images[`emblems/${e}`]
 	) {
 		$("error").textContent =
-			"Sample design unavailable. Showing the current layer selection.";
+			"Seed design unavailable. Showing the current layer selection.";
 		return;
 	}
 	ornament.value = o;
@@ -222,9 +226,13 @@ function selectDesign() {
 	pattern.value = field;
 	invert = flip === "inverted";
 }
-sample.onchange = () => {
-	selectDesign();
-	render();
+let seedTimer: number;
+seed.oninput = () => {
+	window.clearTimeout(seedTimer);
+	seedTimer = window.setTimeout(() => {
+		selectDesign();
+		render();
+	}, 250);
 };
 $("shuffle").onclick = () => {
 	for (const select of [shield, emblem, ornament])
