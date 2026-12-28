@@ -30,7 +30,7 @@ const harmonies = [
 	{ name: "Analogous", shadow: 25, highlight: -25 },
 ];
 
-export function randomVariance(random = Math.random) {
+export function randomVariance(random: () => number) {
 	const pick = (min: number, max: number) => min + random() * (max - min);
 	const harmony = harmonies[Math.floor(random() * harmonies.length)];
 	const drift = harmony.shadow === 0 ? 0 : 10;

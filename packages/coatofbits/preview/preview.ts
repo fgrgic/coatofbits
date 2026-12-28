@@ -235,11 +235,9 @@ seed.oninput = () => {
 	}, 250);
 };
 $("shuffle").onclick = () => {
-	for (const select of [shield, emblem, ornament])
-		select.selectedIndex = Math.floor(Math.random() * select.length);
-	const variant = Math.floor(Math.random() * (2 * pattern.length - 1));
-	pattern.selectedIndex = Math.ceil(variant / 2);
-	invert = variant % 2 === 1;
+	window.clearTimeout(seedTimer);
+	seed.value = colorFor(seed.value).slice(1);
+	selectDesign();
 	render();
 };
 $("invert").onclick = () => {
