@@ -1,10 +1,8 @@
 import { watch } from "node:fs";
 import { assets as dir, readArtwork } from "../scripts/artwork";
-import type { Font, Palette } from "../src/art.js";
-import { colorFor, createPalette, designFor } from "../src/index.js";
+import type { Font } from "../src/art.js";
 
 export type Assets = {
-	items: { name: string; palette: Palette; design: string }[];
 	fonts: Record<string, Font>;
 	images: Record<string, [number, number][]>;
 };
@@ -15,13 +13,6 @@ const bundle = await Bun.build({
 	target: "browser",
 });
 if (!bundle.success) throw new AggregateError(bundle.logs);
-const items = ["coat-of-bits", "hextimator", "princess-fox", "mage-eagle"].map(
-	(name) => ({
-		name,
-		palette: createPalette(colorFor(name)),
-		design: designFor(name),
-	}),
-);
 function assets(): Assets {
 	const { layers, fonts } = readArtwork();
 	const images: Assets["images"] = {};
@@ -30,7 +21,7 @@ function assets(): Assets {
 			images[`${kind}/${name}`] = Array.from(pixels).flatMap((color, i) =>
 				color === "." ? [] : [[i, Number(color)] as [number, number]],
 			);
-	return { items, fonts, images };
+	return { fonts, images };
 }
 let revision = 0;
 watch(dir, { recursive: true }, () => revision++);

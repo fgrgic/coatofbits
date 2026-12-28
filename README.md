@@ -26,7 +26,7 @@ const desktop = await png(wallpaper(image, palette, { name: "my-server" }), 20);
 console.log(terminal(image).join("\n"));
 ```
 
-1. `createPalette` also takes your own hex color, such as `eb6039`.
+1. `createPalette` also takes your own hex color, such as `eb6039`. Each hex color picks one of five repeatable color harmonies. Pass `defaultVariance` as the second argument for the original fixed settings.
 2. A design is plain text: `ornament-swords shield-1 emblem-skull chevron inverted`. `parts` lists every name you can use.
 3. Images are arrays of hex colors, row by row. An empty string is transparent.
 4. A wallpaper is 200×200 before scaling. Set `background` to `"ink"` or `"accent"`. Names use a-z, digits and hyphens.
