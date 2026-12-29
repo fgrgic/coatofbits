@@ -10,38 +10,56 @@ import {
 	type Pixels,
 } from "./art.js";
 import data from "./art.json";
+import { createPalette, varianceFor } from "./palette.js";
+import { png } from "./png.js";
 import { sha256 } from "./sha256.js";
+import { terminal } from "./terminal.js";
 
 const layers: Record<string, Record<string, string>> = data.layers;
 const fonts: Record<string, Font> = data.fonts;
 
 /** The names a design can use for each part. */
 export const parts = {
-	ornaments: Object.keys(layers.ornaments),
+	ornaments: Object.keys(layers.ornaments).map((name) =>
+		name.replace(/^ornament-/, ""),
+	),
 	shields: Object.keys(layers.shields),
-	emblems: Object.keys(layers.emblems),
+	emblems: Object.keys(layers.emblems).map((name) =>
+		name.replace(/^emblem-/, ""),
+	),
 	patterns: fieldNames,
 };
 
 const normalize = (text: string) => text.replace(/^#/, "").toLowerCase();
 
-/**
- * Picks a design for any text, such as a hex color or a repo name.
- * New artwork can change the result, so store the design to keep a crest.
- */
-export function designFor(text: string) {
+export type Design = {
+	ornament: string;
+	shield: string;
+	emblem: string;
+	pattern: string;
+	inverted: boolean;
+};
+
+export type CrestOptions = Partial<Design> & { color?: string };
+
+export function designFor(text: string, options: CrestOptions = {}): Design {
 	const pick = (key: string, count: number) =>
 		sha256(`${normalize(text)}/${key}`)[0] % count;
-	const design = (["ornaments", "shields", "emblems"] as const).map(
-		(key) => parts[key][pick(key, parts[key].length)],
-	);
 	const variant = pick("field", fieldNames.length * 2 - 1);
-	design.push(fieldNames[Math.ceil(variant / 2)]);
-	if (variant % 2) design.push("inverted");
-	return design.join(" ");
+	const pattern = options.pattern ?? fieldNames[Math.ceil(variant / 2)];
+	return {
+		ornament:
+			options.ornament ??
+			parts.ornaments[pick("ornaments", parts.ornaments.length)],
+		shield:
+			options.shield ?? parts.shields[pick("shields", parts.shields.length)],
+		emblem:
+			options.emblem ?? parts.emblems[pick("emblems", parts.emblems.length)],
+		pattern,
+		inverted: pattern !== "plain" && (options.inverted ?? variant % 2 === 1),
+	};
 }
 
-/** Picks a hex color for any text. Pass it to `createPalette`. */
 export function colorFor(text: string) {
 	const color = sha256(`${normalize(text)}/color`)[0] >>> 8;
 	return `#${color.toString(16).padStart(6, "0")}`;
@@ -57,29 +75,36 @@ function layer(kind: string, name: string): Pixels {
 	return pixels;
 }
 
-/**
- * Draws a 32×32 crest. A design reads "ornament shield emblem pattern",
- * optionally followed by "inverted".
- */
-export function crest(design: string, palette: Palette): Image {
-	const [o, s, e, p, inverted, ...extra] = design.split(/\s+/);
-	const field = fields[fieldNames.indexOf(p)];
-	if (
-		!field ||
-		extra.length ||
-		(inverted !== undefined && inverted !== "inverted")
-	)
-		throw Error(`Invalid design: ${design}`);
-	return colorize(
+function image(pixels: Image) {
+	return { pixels, png: (scale?: number) => png(pixels, scale) };
+}
+
+/** Generates a 32×32 crest. The seed picks every part you leave out. */
+export function crest(seed: string, options: CrestOptions = {}) {
+	const design = designFor(seed, options);
+	const field = fields[fieldNames.indexOf(design.pattern)];
+	if (!field) throw Error(`Unknown pattern: ${design.pattern}`);
+	const variance = varianceFor(seed);
+	const palette = createPalette(options.color ?? colorFor(seed), variance);
+	const pixels = colorize(
 		compose(
-			layer("ornaments", o),
-			layer("shields", s),
-			layer("emblems", e),
+			layer("ornaments", `ornament-${design.ornament}`),
+			layer("shields", design.shield),
+			layer("emblems", `emblem-${design.emblem}`),
 			field,
-			!!inverted,
+			design.inverted,
 		),
 		palette,
 	);
+	return {
+		...image(pixels),
+		design,
+		palette,
+		harmony: variance.harmony,
+		terminal: () => terminal(pixels),
+		wallpaper: (options?: WallpaperOptions) =>
+			image(wallpaper(pixels, palette, options)),
+	};
 }
 
 export type WallpaperOptions = {

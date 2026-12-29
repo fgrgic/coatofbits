@@ -13,15 +13,6 @@ export type Variance = {
 	inkChroma: number;
 };
 
-export const defaultVariance: Variance = {
-	lightness: 0.66,
-	shadowHue: 180,
-	highlightHue: 25,
-	inkHue: 297.36,
-	inkLightness: 0.2363,
-	inkChroma: 0.0478,
-};
-
 const harmonies = [
 	{ name: "Triadic", shadow: 120, highlight: -120 },
 	{ name: "Split complementary", shadow: 150, highlight: -150 },
@@ -46,9 +37,8 @@ export function randomVariance(random: () => number) {
 	};
 }
 
-export function varianceFor(color: string) {
-	const hex = color.replace("#", "").toLowerCase();
-	const seed = sha256(`${hex}/palette`);
+export function varianceFor(text: string) {
+	const seed = sha256(`${text.replace(/^#/, "").toLowerCase()}/palette`);
 	let index = 0;
 	return randomVariance(() => seed[index++ % seed.length] / 2 ** 32);
 }

@@ -5,17 +5,8 @@ import { convertColor, parseColor } from "hextimator";
 import { readArtwork } from "../scripts/artwork";
 import { compose, patterns } from "../src/art.js";
 import data from "../src/art.json";
-import {
-	colorFor,
-	createPalette,
-	crest,
-	designFor,
-	parts,
-	png,
-	terminal,
-	varianceFor,
-	wallpaper,
-} from "../src/index.js";
+import { colorFor, wallpaper } from "../src/design.js";
+import { createPalette, crest, parts } from "../src/index.js";
 import { randomVariance } from "../src/palette.js";
 import { sha256 } from "../src/sha256.js";
 
@@ -71,7 +62,7 @@ test("only shield shadow pixels change with the field", () => {
 });
 
 test("terminal crests use two background spaces per pixel", () => {
-	const rows = terminal(crest(designFor("eb6039"), createPalette("eb6039")));
+	const rows = crest("eb6039").terminal();
 	expect(rows).toHaveLength(32);
 	expect(rows.join("")).toContain("\x1b[48;2;");
 	for (const row of rows) {
@@ -81,12 +72,12 @@ test("terminal crests use two background spaces per pixel", () => {
 });
 
 test("every wallpaper uses only the four palette colors", () => {
-	const palette = createPalette("c973ae");
-	const icon = crest(designFor("c973ae"), palette);
+	const icon = crest("c973ae");
+	const { palette } = icon;
 	const colors = new Set(Object.values(palette));
 	for (const background of ["ink", "accent"] as const) {
 		for (const name of ["alchemist-llama", undefined]) {
-			const pixels = wallpaper(icon, palette, { background, name });
+			const pixels = icon.wallpaper({ background, name }).pixels;
 			expect(pixels.every((color) => colors.has(color))).toBe(true);
 			expect(pixels[0]).toBe(palette.shadow);
 			const bg = palette[background];
@@ -134,18 +125,48 @@ test("sha256 matches the native hash at every padding length", () => {
 	}
 });
 
-test("any text gives a repeatable color and design", () => {
-	for (const text of ["fgrgic/crown", "čaj ☕", "", "#EB6039"]) {
-		const color = colorFor(text);
-		expect(color).toMatch(/^#[0-9a-f]{6}$/);
-		expect(colorFor(text)).toBe(color);
-		expect(designFor(text)).toBe(designFor(text));
-		const icon = crest(designFor(text), createPalette(color));
-		expect(icon).toHaveLength(1024);
-		const replay = createPalette(color, varianceFor(color));
-		expect(crest(designFor(text), replay)).toEqual(icon);
+test("a seed reproduces the artwork, harmony and pixels across color overrides", async () => {
+	const harmonies = new Set<string>();
+	for (const seed of [
+		"fgrgic/crown",
+		"čaj",
+		"",
+		"#EB6039",
+		"fran",
+		"my-seed",
+	]) {
+		const original = crest(seed);
+		const orange = crest(seed, { color: "#eb6039" });
+		const replay = crest(seed, { color: "eb6039" });
+		expect(orange.design).toEqual(original.design);
+		expect(orange.harmony).toBe(original.harmony);
+		expect(orange.palette.ink).toBe(original.palette.ink);
+		expect(orange.palette.accent).not.toBe(original.palette.accent);
+		expect(orange.pixels).toHaveLength(1024);
+		expect(replay.pixels).toEqual(orange.pixels);
+		expect(await replay.png()).toEqual(await orange.png());
+		harmonies.add(orange.harmony);
 	}
-	expect(designFor("#EB6039")).toBe(designFor("eb6039"));
+	expect(harmonies.size).toBeGreaterThan(1);
+	expect(crest("#EB6039").pixels).toEqual(crest("eb6039").pixels);
+});
+
+test("part overrides preserve other choices and wallpaper exports as PNG", async () => {
+	const original = crest("fran");
+	const custom = crest("fran", { emblem: "skull" });
+	expect(parts.emblems).toContain("skull");
+	expect(custom.design).toEqual({ ...original.design, emblem: "skull" });
+	expect(custom.palette).toEqual(original.palette);
+	const design = {
+		shield: parts.shields[0],
+		ornament: parts.ornaments[0],
+		emblem: "skull",
+		pattern: "chevron",
+		inverted: false,
+	};
+	expect(crest("fran", design).design).toEqual(design);
+	const file = await custom.wallpaper({ name: "fran" }).png(2);
+	expect(new DataView(file.buffer).getUint32(16)).toBe(400);
 });
 
 test("seeded palettes repeat and keep the four tones distinct", () => {
@@ -189,24 +210,22 @@ test("harmony changes the supporting colors while keeping accent and ink", () =>
 });
 
 test("invalid input gives a clear error", () => {
-	const palette = createPalette("eb6039");
-	const [o, s, e] = [parts.ornaments[0], parts.shields[0], parts.emblems[0]];
-	for (const [design, message] of [
-		["", "Invalid design"],
-		[`${o} ${s} ${e} nope`, "Invalid design"],
-		[`${o} ${s} ${e} pale upside-down`, "Invalid design"],
-		[`${o} ${s} ${e} pale inverted extra`, "Invalid design"],
-		[`toString ${s} ${e} pale`, "Unknown artwork"],
+	for (const options of [
+		{ shield: "toString" },
+		{ emblem: "nope" },
+		{ ornament: "nope" },
 	])
-		expect(() => crest(design, palette)).toThrow(message);
-	expect(() => wallpaper([], palette, { name: "Not Valid" })).toThrow("name");
+		expect(() => crest("seed", options)).toThrow("Unknown artwork");
+	expect(() => crest("seed", { pattern: "nope" })).toThrow("Unknown pattern");
+	expect(() => crest("seed", { color: "red" })).toThrow("six-digit hex");
+	expect(() => crest("seed").wallpaper({ name: "Not Valid" })).toThrow("name");
 	expect(() => createPalette("red")).toThrow("six-digit hex");
 });
 
 test("PNG files keep every color and transparent pixel", async () => {
-	const icon = crest(designFor("eb6039"), createPalette("eb6039"));
+	const icon = crest("eb6039");
 	for (const scale of [1, 10]) {
-		const file = Buffer.from(await png(icon, scale));
+		const file = Buffer.from(await icon.png(scale));
 		const chunks = new Map<string, Buffer>();
 		for (let at = 8; at < file.length; ) {
 			const length = file.readUInt32BE(at);
@@ -231,7 +250,7 @@ test("PNG files keep every color and transparent pixel", async () => {
 		expect(decoded).toEqual(
 			decoded.map(
 				(_, i) =>
-					icon[
+					icon.pixels[
 						Math.floor(i / width / scale) * 32 + Math.floor((i % width) / scale)
 					],
 			),

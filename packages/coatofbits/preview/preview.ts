@@ -1,3 +1,4 @@
+import type { Palette } from "../src/art.js";
 import {
 	background,
 	colorize,
@@ -6,8 +7,7 @@ import {
 	fields,
 	roles,
 } from "../src/art.js";
-import { colorFor, designFor } from "../src/design.js";
-import { createPalette, varianceFor } from "../src/palette.js";
+import { colorFor, crest as generateCrest } from "../src/design.js";
 import type { Assets } from "./server";
 
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
@@ -33,7 +33,7 @@ function dropdown(title: string) {
 	return select;
 }
 const seed = $("seed") as HTMLInputElement;
-let palette: ReturnType<typeof createPalette>;
+let palette: Palette;
 const shield = dropdown("Shield"),
 	emblem = dropdown("Emblem"),
 	ornament = dropdown("Ornament"),
@@ -204,12 +204,14 @@ async function load() {
 }
 function selectDesign() {
 	$("error").textContent = "";
-	const color = colorFor(seed.value);
-	const variance = varianceFor(color);
-	palette = createPalette(color, variance);
-	$("harmony").textContent = `Harmony · ${variance.harmony}`;
-	const [o, s, e, p, flip] = designFor(seed.value).split(/\s+/);
-	const field = fields[fieldNames.indexOf(p)];
+	const result = generateCrest(seed.value);
+	palette = result.palette;
+	$("harmony").textContent = `Harmony · ${result.harmony}`;
+	const { design } = result;
+	const o = `ornament-${design.ornament}`;
+	const e = `emblem-${design.emblem}`;
+	const s = design.shield;
+	const field = fields[fieldNames.indexOf(design.pattern)];
 	if (
 		!field ||
 		!images[`ornaments/${o}`] ||
@@ -224,7 +226,7 @@ function selectDesign() {
 	shield.value = s;
 	emblem.value = e;
 	pattern.value = field;
-	invert = flip === "inverted";
+	invert = design.inverted;
 }
 let seedTimer: number;
 seed.oninput = () => {
