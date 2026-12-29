@@ -1,5 +1,14 @@
 # coatofbits
 
+## 0.2.0
+
+### Minor Changes
+
+- bdf6708: Removes the non-deterministic color variance. Everything becomes seeded.
+- bcfe85c: Call `crest(seed, options)` to generate a crest. Use its `.png()`, `.wallpaper()` and `.terminal()` methods for output. Read `.design` and `.palette` for the selected artwork and colors.
+
+  The seed now determines harmony even with a custom base color. Use short emblem and ornament names such as `skull` and `laurel`. The package exports `crest`, `createPalette` and `parts` at runtime.
+
 ## 0.1.3
 
 ### Patch Changes
