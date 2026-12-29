@@ -1,17 +1,9 @@
-export { type Image, type Palette, roles } from "./art.js";
+export type { Image, Palette } from "./art.js";
 export {
-	colorFor,
+	type CrestOptions,
 	crest,
-	designFor,
+	type Design,
 	parts,
 	type WallpaperOptions,
-	wallpaper,
 } from "./design.js";
-export {
-	createPalette,
-	defaultVariance,
-	type Variance,
-	varianceFor,
-} from "./palette.js";
-export { png } from "./png.js";
-export { terminal } from "./terminal.js";
+export { createPalette } from "./palette.js";

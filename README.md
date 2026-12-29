@@ -1,57 +1,48 @@
 # coat of bits
 
-Pixel art crests from any text or color. Get the crest, a matching wallpaper and a shield for your terminal.
-
-Runs in browsers, Node and Bun.
-
-## Use
-
-```ts
-import {
-	colorFor,
-	createPalette,
-	crest,
-	designFor,
-	png,
-	terminal,
-	wallpaper,
-} from "coatofbits";
-
-const palette = createPalette(colorFor("my-server"));
-const design = designFor("my-server");
-const image = crest(design, palette);
-
-const file = await png(image, 10); // 320×320, transparent
-const desktop = await png(wallpaper(image, palette, { name: "my-server" }), 20);
-console.log(terminal(image).join("\n"));
-```
-
-1. `createPalette` also takes your own hex color, such as `eb6039`. Each hex color picks one of five repeatable color harmonies. Pass `defaultVariance` as the second argument for the original fixed settings.
-2. A design is plain text: `ornament-swords shield-1 emblem-skull chevron inverted`. `parts` lists every name you can use.
-3. Images are arrays of hex colors, row by row. An empty string is transparent.
-4. A wallpaper is 200×200 before scaling. Set `background` to `"ink"` or `"accent"`. Names use a-z, digits and hyphens.
-5. The terminal needs 24-bit color and 64 columns.
-
-New artwork can change the design a text gives. Store the design to keep a crest.
-
-## Develop
+Turn any text into a pixel art crest. Works in browsers, Node and Bun.
 
 ```sh
-bun install
-bun run build
-bun run test
-bun run typecheck
-bun run lint
+npm install coatofbits
 ```
 
-## Artwork
+## Quick start
 
-Run `bun run preview` to see every layer and pattern. The page updates when you save a file under `packages/coatofbits/assets/`.
+```ts
+import { crest } from "coatofbits";
 
-Draw layers as non-interlaced 32×32 RGBA PNGs with 8 bits per channel and lowercase kebab-case filenames. Use four grays: `#000000` ink, `#555555` shadow, `#aaaaaa` accent and `#ffffff` highlight. On shields, `#555555` marks the area the pattern fills.
+const avatar = await crest("fran").png(10);
+```
 
-Run `bun run build` after changing artwork. It updates `src/art.json`, which the package reads.
+This returns a transparent 320×320 PNG. The same seed gives the same crest within a release.
+
+## Customize
+
+Pick a base color or emblem. The seed fills in the rest.
+
+```ts
+const shield = crest("fran", { color: "#eb6039", emblem: "skull" });
+```
+
+Changing the color keeps the artwork and harmony. The accent may be lighter, darker or less saturated than the input.
+
+## Wallpaper and terminal
+
+```ts
+const desktop = await shield.wallpaper({ name: "fran" }).png(10);
+console.log(shield.terminal().join("\n"));
+```
+
+## More control
+
+- Import `parts` to see valid names for `ornament`, `shield`, `emblem` and `pattern`. Set `inverted: true` to flip the pattern colors.
+- Save `shield.design` and pass it back as options to keep your artwork across releases.
+- Read `shield.palette`, `shield.harmony` or `shield.pixels`. For colors alone, import `createPalette` and call `createPalette("#eb6039")`.
+
+## Contributing
+
+See the [contributing guide](https://github.com/fgrgic/coatofbits/blob/main/CONTRIBUTING.md) for setup and artwork guidelines.
 
 ## License
 
-[MIT](LICENSE.md)
+[MIT](https://github.com/fgrgic/coatofbits/blob/main/LICENSE.md)
