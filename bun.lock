@@ -4,6 +4,9 @@
   "workspaces": {
     "": {
       "name": "coatofbits-monorepo",
+      "dependencies": {
+        "quanta-strike": "^0.7.0",
+      },
       "devDependencies": {
         "@biomejs/biome": "^2.0.0",
         "@changesets/cli": "^3.2.0",
@@ -13,7 +16,7 @@
     },
     "packages/coatofbits": {
       "name": "coatofbits",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "dependencies": {
         "hextimator": "0.16.0",
       },
@@ -119,6 +122,8 @@
     "picocolors": ["picocolors@1.1.1", "", {}, "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA=="],
 
     "picomatch": ["picomatch@4.0.7", "", {}, "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="],
+
+    "quanta-strike": ["quanta-strike@0.7.0", "", {}, "sha512-o6/MazmYYhR7g9VlIPbfZ+2ARCv7J19Del67HMONz/Dp5+b6UL0bUHIoQGIqM0KTfINlMPgQF8Vk4t48dDH5Ww=="],
 
     "semver": ["semver@7.8.6", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="],
 

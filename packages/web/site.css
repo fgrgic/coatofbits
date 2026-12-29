@@ -1,0 +1,411 @@
+@import "quanta-strike/20.css";
+@import "quanta-strike/10.css";
+@import "quanta-strike/12.css";
+
+* {
+    box-sizing: border-box;
+}
+body {
+    font:
+        calc(10 * var(--qs-px)) / 1 "quanta-strike-10",
+        monospace;
+}
+h1,
+h2 {
+    margin: 0;
+    font: inherit;
+}
+h2 {
+    font:
+        calc(12 * var(--qs-px)) / 1 "quanta-strike-12",
+        monospace;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button,
+input,
+select {
+    font: inherit;
+    border: none;
+    background: none;
+    padding: 0;
+}
+#seed {
+    font:
+        calc(20 * var(--qs-px)) / 1 "quanta-strike-20",
+        monospace;
+    caret-color: currentColor;
+}
+:root {
+    --qs-zoom: 3;
+    --qs-px: calc(1px * var(--qs-zoom));
+    --cell: round(
+        down,
+        min((100vw - 48px) / 32, 39px, max(8px, (100svh - 360px) / 32)),
+        var(--qs-px)
+    );
+    color-scheme: light dark;
+    color: var(--foreground);
+    background: var(--background);
+}
+body {
+    margin: 0;
+}
+.art {
+    width: calc(32 * var(--cell));
+}
+.generator,
+.gridbox {
+    width: min(1278px, 100% - 48px);
+    margin: auto;
+}
+.generator {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0 30px;
+}
+header,
+.row,
+.bar,
+.actions,
+.swatches,
+.walls,
+.pickers {
+    display: flex;
+    align-items: center;
+}
+header,
+.row {
+    justify-content: space-between;
+}
+header {
+    margin-bottom: 18px;
+}
+.pickers-mode {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+button,
+a,
+select,
+label,
+input[type="checkbox"] {
+    cursor: pointer;
+}
+button,
+select,
+input {
+    color: inherit;
+}
+button,
+select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: calc(16 * var(--qs-px));
+}
+#undo:disabled {
+    visibility: hidden;
+}
+:is(a, .bar button:enabled, select, #copy, #motd):is(:hover, :active) {
+    background: var(--foreground);
+    color: var(--background);
+    box-shadow: 0 0 0 var(--qs-px) var(--foreground);
+}
+:focus-visible {
+    outline: var(--qs-px) solid currentColor;
+    outline-offset: calc(2 * var(--qs-px));
+}
+.bar {
+    border-bottom: var(--qs-px) solid currentColor;
+    padding-bottom: calc(2 * var(--qs-px));
+    gap: calc(2 * var(--qs-px));
+}
+.bar button,
+#format {
+    padding-inline: calc(4 * var(--qs-px));
+}
+input[type="text"] {
+    min-width: 0;
+    flex: 1;
+    background: transparent;
+}
+.bar input:focus {
+    outline: none;
+}
+.bar:focus-within {
+    box-shadow: 0 var(--qs-px) currentColor;
+}
+
+.gridbox {
+    display: grid;
+    grid-template-columns: 818px minmax(0, 1fr);
+
+    gap: 32px 48px;
+    padding: 48px 0;
+    align-items: start;
+}
+.stage {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    padding: 24px 0;
+}
+canvas {
+    image-rendering: pixelated;
+    display: block;
+}
+.stage canvas {
+    width: 100%;
+}
+
+.actions,
+.pickers {
+    gap: 12px;
+}
+.actions {
+    justify-content: space-between;
+    margin-top: 18px;
+}
+.generator .actions,
+.avatar-export {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.pickers button {
+    width: calc(12 * var(--qs-px));
+    min-height: calc(12 * var(--qs-px));
+    border: var(--qs-px) solid currentColor;
+}
+[aria-pressed="true"] {
+    outline: var(--qs-px) solid currentColor;
+    outline-offset: calc(2 * var(--qs-px));
+}
+.pickers button:where(:hover, :active) {
+    box-shadow: inset 0 0 0 var(--qs-px) currentColor;
+}
+.primary,
+label:where(:has(input:enabled)):where(:hover, :active) {
+    background: var(--foreground);
+    color: var(--background);
+}
+.avatar-export > * {
+    min-height: calc(16 * var(--qs-px));
+    padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
+}
+.primary:is(:hover, :active) {
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 var(--qs-px) currentColor;
+}
+.primary:focus-visible {
+    outline-color: var(--foreground);
+}
+.walls {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 18px;
+}
+.walls canvas {
+    width: 400px;
+    height: 400px;
+}
+.walls button:where(:hover, :active) {
+    outline: var(--qs-px) solid currentColor;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.avatar-export label {
+    gap: round(up, 10px, var(--qs-px));
+    padding-left: calc(3 * var(--qs-px));
+}
+input[type="checkbox"] {
+    appearance: none;
+    margin: 0;
+    width: calc(10 * var(--qs-px));
+    height: calc(10 * var(--qs-px));
+    border: var(--qs-px) solid currentColor;
+    border-radius: 0;
+}
+input[type="checkbox"]:checked {
+    background: currentColor;
+    background-clip: content-box;
+    padding: var(--qs-px);
+}
+input[type="checkbox"]:disabled {
+    color: var(--accent);
+    cursor: default;
+}
+.palette {
+    display: flex;
+    align-self: flex-start;
+    gap: var(--qs-px);
+}
+#format {
+    appearance: none;
+    width: calc(9ch + 8 * var(--qs-px));
+    height: calc(16 * var(--qs-px));
+    line-height: 1;
+    border-radius: 0;
+}
+.swatches {
+    display: grid;
+    grid-template-columns: repeat(4, calc(52 * var(--qs-px)));
+    border: var(--qs-px) solid currentColor;
+    border-top: 0;
+}
+.swatches button {
+    font-family: "quanta-strike-10-mono", monospace;
+    height: calc(16 * var(--qs-px));
+}
+.swatches button:is(:hover, :active) {
+    box-shadow: inset 0 0 0 var(--qs-px) currentColor;
+}
+.swatches button[data-copied] {
+    outline-offset: calc(-2 * var(--qs-px));
+}
+@media (max-width: 560px) {
+    .palette {
+        align-self: stretch;
+    }
+    .swatches {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+    }
+    .swatches button {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        font-size: 0;
+        height: calc(20 * var(--qs-px));
+    }
+    .swatches button:focus {
+        flex: 0 0 calc(48 * var(--qs-px));
+        font-size: calc(10 * var(--qs-px));
+    }
+    #format {
+        width: calc(8ch + 8 * var(--qs-px));
+        height: calc(20 * var(--qs-px));
+    }
+}
+.terminal {
+    color-scheme: dark;
+    background: var(--ink);
+    color: var(--highlight);
+    padding: 16px;
+    margin: 12px 0;
+    overflow: auto;
+    white-space: pre;
+    font:
+        10px / 10px "quanta-strike-10-mono",
+        monospace;
+}
+.terminal canvas {
+    width: 320px;
+}
+@media (max-width: 367px) {
+    .terminal canvas {
+        width: 256px;
+    }
+}
+.terminal-line,
+.strip {
+    display: flex;
+}
+.terminal-line {
+    width: max-content;
+}
+.strip {
+    margin-right: 5px;
+}
+.strip i {
+    width: 10px;
+    height: 10px;
+}
+#detail {
+    color: var(--accent);
+}
+.subtitle {
+    border-bottom: var(--qs-px) solid currentColor;
+}
+@media (max-width: 1280px) {
+    .gridbox {
+        grid-template-columns: 100%;
+        max-width: 818px;
+    }
+    .wallpaper {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 863px) {
+    :root {
+        --qs-zoom: 2;
+        --cell: round(
+            down,
+            min((100vw - 32px) / 32, max(8px, (100svh - 300px) / 32)),
+            var(--qs-px)
+        );
+    }
+    #seed {
+        font:
+            calc(12 * var(--qs-px)) / 1 "quanta-strike-12",
+            monospace;
+    }
+    .pickers-mode a:first-child {
+        display: none;
+    }
+
+    .gridbox {
+        grid-template-columns: 100%;
+        max-width: 400px;
+    }
+    .generator,
+    .gridbox {
+        width: min(100% - 32px, 816px);
+    }
+}
+@media (max-width: 431px) {
+    .walls canvas {
+        width: 200px;
+        height: 200px;
+    }
+    .terminal {
+        padding: 8px;
+    }
+    .avatar-export > * {
+        padding: 4px 8px;
+    }
+    .pickers {
+        gap: 8px;
+    }
+}
+[hidden] {
+    display: none;
+}
+
+input::placeholder {
+    color: inherit;
+    opacity: 1;
+}
+[data-copied] {
+    outline: var(--qs-px) solid currentColor;
+    outline-offset: 2px;
+}
+@media (max-width: 480px) {
+    .pickers-mode {
+        gap: 8px;
+    }
+}

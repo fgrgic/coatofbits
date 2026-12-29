@@ -6,9 +6,11 @@
 	],
 	"scripts": {
 		"build": "bun run --filter coatofbits build",
+		"dev": "bun --port 5174 --hot packages/web/index.html",
+		"build:web": "bun build packages/web/index.html --outdir packages/web/dist && cp packages/web/social.png packages/web/dist/",
 		"preview": "bun packages/coatofbits/preview/server.ts",
 		"test": "bun test",
-		"typecheck": "tsc --noEmit -p packages/coatofbits",
+		"typecheck": "tsc --noEmit -p packages/coatofbits && tsc -p packages/web",
 		"lint": "biome check ."
 	},
 	"devDependencies": {
@@ -16,5 +18,8 @@
 		"@changesets/cli": "^3.2.0",
 		"@types/bun": "latest",
 		"typescript": "^5.0.0"
+	},
+	"dependencies": {
+		"quanta-strike": "^0.7.0"
 	}
 }
