@@ -1,6 +1,7 @@
 import { qsSnap } from "quanta-strike/snap.js";
 import { crest } from "../coatofbits/src";
 import { background } from "../coatofbits/src/art";
+import { track } from "./analytics";
 import { avatarPng, motd, motdFile, paletteFile, roles } from "./export";
 import { download, draw, png } from "./image";
 
@@ -120,13 +121,16 @@ get(".wallpaper .primary").onclick = () => {
 	link.href = wallpaper.src;
 	link.download = "wallpaper.png";
 	link.click();
+	track("wallpaper-png");
 };
 const snippet = get("#motd");
 const copyButton = get("#copy-motd");
 get("#copy").onclick = () =>
 	copy(get("#command"), motd(icon, seed.value), "copy preview");
-get("#download-motd").onclick = () =>
+get("#download-motd").onclick = () => {
 	download("coatofbits.ans", motdFile(icon, seed.value));
+	track("shield-ansi");
+};
 copyButton.onclick = () =>
 	copy(copyButton, snippet.textContent, "copy command");
 for (const option of get("#downloads").querySelectorAll("button")) {
@@ -217,6 +221,7 @@ save.onclick = async () => {
 	const color =
 		choice.value === "transparent" ? "" : icon.palette[currentBackground()];
 	download("avatar.png", await avatarPng(icon.pixels, color));
+	track("shield-png");
 };
 get("#dice").onclick = roll;
 get(".art").onclick = roll;
@@ -239,3 +244,5 @@ document.onkeydown = (e) => {
 	}
 };
 render();
+get('nav a[href^="https://github.com/"]').onclick = () => track("github");
+track();
