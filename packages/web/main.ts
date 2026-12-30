@@ -12,15 +12,23 @@ function get<T extends HTMLElement = HTMLElement>(selector: string) {
 const seed = get<HTMLInputElement>("#seed");
 const undo = get<HTMLButtonElement>("#undo");
 const previousSeeds: string[] = [];
-const format = get<HTMLButtonElement>("#format");
-const formats = get(".formats");
-const downloads = get("#downloads");
-const options = Array.from(downloads.querySelectorAll("button"));
 const avatar = get<HTMLCanvasElement>("#avatar");
 const mini = get<HTMLCanvasElement>("#mini");
-const pickers = document.querySelectorAll<HTMLButtonElement>(".pickers button");
-const swatches =
-	document.querySelectorAll<HTMLButtonElement>(".swatches button");
+const swatches = [get(".swatches"), get(".wallpaper-picker")].flatMap(
+	(picker) =>
+		roles.map((role) => {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.title = `Set ${role} background`;
+			button.onclick = (event) => {
+				if (event.detail > 0) button.blur();
+				selected = role;
+				updateBackground();
+			};
+			picker.append(button);
+			return { button, role };
+		}),
+);
 const titles =
 	"lord lady prince princess duke duchess king queen earl baron count countess sir dame knight squire mage jester wizard witch bard rogue ranger druid monk cleric paladin scout herald page regent tsar".split(
 		" ",
@@ -44,20 +52,16 @@ seed.value =
 	new URLSearchParams(location.search).get("seed")?.slice(0, 128) ?? random();
 let icon = crest(seed.value);
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
-const transparent = get<HTMLInputElement>("#transparent");
-const backgrounds = ["ink", "shadow", "accent"] as const;
-let selected: (typeof backgrounds)[number] | undefined;
+let selected: (typeof roles)[number] | undefined;
 systemDark.onchange = updateBackground;
 const root = document.documentElement;
 qsSnap();
-async function copy(button: HTMLElement, value: string, label?: HTMLElement) {
+async function copy(label: HTMLElement, value: string, caption: string) {
 	try {
 		await navigator.clipboard.writeText(value);
-		if (label) label.textContent = "copied";
-		else button.dataset.copied = "true";
+		label.textContent = "copied";
 		setTimeout(() => {
-			if (label) label.textContent = "copy command";
-			else delete button.dataset.copied;
+			label.textContent = caption;
 		}, 1000);
 	} catch {
 		window.prompt("copy", value);
@@ -71,11 +75,12 @@ function updateBackground() {
 	root.style.setProperty("--background", icon.palette[active]);
 	root.style.setProperty(
 		"--foreground",
-		active === "accent" ? icon.palette.ink : icon.palette.highlight,
+		active === "accent" || active === "highlight"
+			? icon.palette.ink
+			: icon.palette.highlight,
 	);
-	pickers.forEach((button, i) => {
-		button.style.backgroundColor = icon.palette[backgrounds[i]];
-		button.setAttribute("aria-pressed", String(backgrounds[i] === active));
+	swatches.forEach(({ button, role }) => {
+		button.setAttribute("aria-pressed", String(role === active));
 	});
 	if (wallVisible) updateWallpaper();
 }
@@ -92,11 +97,14 @@ portrait.onchange = () => {
 function updateWallpaper() {
 	const role = currentBackground();
 	const { palette, pixels } = icon;
+	const light = role === "accent" || role === "highlight";
 	const colors =
-		role === "shadow"
-			? { ...palette, ink: palette.shadow, shadow: palette.ink }
-			: palette;
-	const square = background(colors, pixels, role === "accent");
+		role === "highlight"
+			? { ...palette, accent: palette.highlight, shadow: palette.accent }
+			: role === "shadow"
+				? { ...palette, ink: palette.shadow, shadow: palette.ink }
+				: palette;
+	const square = background(colors, pixels, light);
 	const [width, height] = portrait.matches ? [108, 192] : [192, 108];
 	const crop = [];
 	for (let y = 0; y < height; y++) {
@@ -107,7 +115,7 @@ function updateWallpaper() {
 	draw(canvas, crop, width, 20);
 	wallpaper.src = canvas.toDataURL();
 }
-get(".wallpaper button").onclick = () => {
+get(".wallpaper .primary").onclick = () => {
 	const link = document.createElement("a");
 	link.href = wallpaper.src;
 	link.download = "wallpaper.png";
@@ -115,48 +123,16 @@ get(".wallpaper button").onclick = () => {
 };
 const promptButton = get("#copy");
 promptButton.onclick = () =>
-	copy(promptButton, motd(icon, seed.value), get("#command"));
-function showFormats(open: boolean) {
-	downloads.hidden = !open;
-	format.setAttribute("aria-expanded", String(open));
-}
-format.onclick = () => showFormats(downloads.hidden);
-for (const option of options) {
+	copy(get("#command"), motd(icon, seed.value), "copy command");
+for (const option of get("#downloads").querySelectorAll("button")) {
 	option.onclick = () => {
-		showFormats(false);
-		format.focus();
 		const colors = roles.map((role) => icon.palette[role]);
 		const ext = option.value;
+		if (ext === "copy") return copy(option, colors.join("\n"), "copy palette");
 		if (Number(ext)) png("palette", colors, 4, Number(ext));
 		else download(`palette.${ext}`, paletteFile(colors, ext));
 	};
 }
-formats.onkeydown = (event) => {
-	if (event.key === "Escape" && !downloads.hidden) {
-		event.stopPropagation();
-		showFormats(false);
-		format.focus();
-		return;
-	}
-	if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-	event.preventDefault();
-	showFormats(true);
-	const down = event.key === "ArrowDown";
-	if (!(event.target instanceof HTMLButtonElement)) return;
-	const index = options.indexOf(event.target);
-	const next = index < 0 ? (down ? 0 : -1) : index + (down ? 1 : -1);
-	options[(next + options.length) % options.length].focus();
-};
-function dismissFormats(event: Event) {
-	if (
-		!downloads.hidden &&
-		event.target instanceof Node &&
-		!formats.contains(event.target)
-	)
-		showFormats(false);
-}
-document.addEventListener("pointerdown", dismissFormats);
-document.addEventListener("focusin", dismissFormats);
 function render() {
 	const url = new URL(location.href);
 	if (
@@ -167,20 +143,19 @@ function render() {
 		history.replaceState(history.state, "", url);
 	}
 	icon = crest(seed.value);
-	const colors = roles.map((role) => icon.palette[role]);
 	for (const role of roles)
 		root.style.setProperty(`--${role}`, icon.palette[role]);
 	updateBackground();
 	draw(avatar, icon.pixels, 32);
-	swatches.forEach((b, i) => {
-		b.style.background = colors[i];
-		b.style.color = i < 2 ? colors[3] : colors[0];
-		b.textContent = colors[i];
-		b.setAttribute("aria-label", `copy ${colors[i]}`);
-		b.onclick = () => {
-			b.focus({ preventScroll: true });
-			return copy(b, colors[i]);
-		};
+	swatches.forEach(({ button, role }) => {
+		const color = icon.palette[role];
+		button.style.background = color;
+		button.style.color =
+			role === "ink" || role === "shadow"
+				? icon.palette.highlight
+				: icon.palette.ink;
+		button.textContent = color;
+		button.setAttribute("aria-label", `${button.title} ${color}`);
 	});
 	draw(mini, icon.pixels, 32);
 	get("#name").textContent = seed.value;
@@ -205,26 +180,51 @@ undo.onclick = (event) => {
 	undo.disabled = previousSeeds.length === 0;
 	render();
 };
-pickers.forEach((button, i) => {
-	button.onclick = (event) => {
-		if (event.detail > 0) button.blur();
-		selected = backgrounds[i];
-		updateBackground();
-	};
-});
 seed.oninput = render;
-get("#save").onclick = async () =>
-	download(
-		"avatar.png",
-		await avatarPng(
-			icon.pixels,
-			transparent.checked ? "" : icon.palette[currentBackground()],
-		),
+const exportToggle = get("#export-toggle");
+const shieldOptions = get("#shield-options");
+const choices = shieldOptions.querySelectorAll("button");
+function showOptions(open: boolean) {
+	shieldOptions.hidden = !open;
+	exportToggle.setAttribute("aria-expanded", String(open));
+}
+exportToggle.onclick = () => showOptions(shieldOptions.hidden);
+function dismissOptions(event: Event) {
+	if (shieldOptions.hidden || !(event.target instanceof Node)) return;
+	if (
+		!shieldOptions.contains(event.target) &&
+		!exportToggle.contains(event.target)
+	)
+		showOptions(false);
+}
+document.addEventListener("pointerdown", dismissOptions);
+document.addEventListener("focusin", dismissOptions);
+const save = get("#save");
+for (const choice of choices) {
+	choice.onclick = () => {
+		for (const item of choices)
+			item.setAttribute("aria-pressed", String(item === choice));
+		showOptions(false);
+		save.focus({ preventScroll: true });
+	};
+}
+save.onclick = async () => {
+	const choice = get<HTMLButtonElement>(
+		'#shield-options [aria-pressed="true"]',
 	);
+	const color =
+		choice.value === "transparent" ? "" : icon.palette[currentBackground()];
+	download("avatar.png", await avatarPng(icon.pixels, color));
+};
 get("#dice").onclick = roll;
 get(".art").onclick = roll;
 document.onkeydown = (e) => {
 	if (e.altKey || e.ctrlKey || e.metaKey) return;
+	if (e.key === "Escape" && !shieldOptions.hidden) {
+		showOptions(false);
+		exportToggle.focus({ preventScroll: true });
+		return;
+	}
 	if (e.key === "Escape" && e.target instanceof HTMLElement) e.target.blur();
 	if (e.target instanceof HTMLInputElement) return;
 	if (e.key === "/") {

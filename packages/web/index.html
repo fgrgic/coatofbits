@@ -57,74 +57,65 @@
                             random
                         </button>
                     </div>
-                    <div class="palette" data-qs-snap>
-                        <div class="swatches">
-                            <button type="button"></button
-                            ><button type="button"></button
-                            ><button type="button"></button
-                            ><button type="button"></button>
-                        </div>
-                        <div class="formats">
-                            <button
-                                type="button"
-                                id="format"
-                                aria-expanded="false"
-                                aria-controls="downloads"
-                                aria-label="download palette"
-                            >
-                                palette
-                            </button>
-                            <div id="downloads" hidden>
-                                <button type="button" value="1">png 1×</button>
-                                <button type="button" value="8">png 8×</button>
-                                <button type="button" value="32">png 32×</button>
-                                <button type="button" value="pal">jasc pal</button>
-                                <button type="button" value="ase">adobe ase</button>
-                                <button type="button" value="txt">paint.net txt</button>
-                                <button type="button" value="gpl">gimp gpl</button>
-                                <button type="button" value="hex">hex</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="stage">
+                    <button
+                        type="button"
+                        class="art"
+                        aria-label="Generate random shield"
+                    >
+                        <canvas id="avatar" data-qs-snap aria-label="shield"></canvas>
+                    </button>
+                    <div class="avatar-export">
+                        <button type="button" class="primary" id="save">
+                            download shield
+                        </button>
                         <button
                             type="button"
-                            class="art"
-                            data-qs-snap
-                            aria-label="Generate random shield"
-                        >
-                            <canvas id="avatar" aria-label="shield"></canvas>
-                        </button>
-                    </div>
-                    <div class="actions">
-                        <div class="pickers">
-                            <button type="button" title="ink"></button
-                            ><button type="button" title="shadow"></button
-                            ><button type="button" title="accent"></button>
-                        </div>
-                        <div class="avatar-export">
-                            <label
-                                ><input
-                                    id="transparent"
-                                    type="checkbox"
-                                />transparent</label
-                            ><button type="button" class="primary" id="save">
-                                download shield
+                            class="primary"
+                            id="export-toggle"
+                            aria-label="Shield background options"
+                            aria-expanded="false"
+                            aria-controls="shield-options"
+                        ></button>
+                        <div id="shield-options" hidden>
+                            <button type="button" aria-pressed="true">
+                                with background
+                            </button>
+                            <button type="button" aria-pressed="false" value="transparent">
+                                transparent png
                             </button>
                         </div>
                     </div>
                 </div>
             </section>
-            <section class="wallpaper">
+            <section class="palette" aria-labelledby="palette-title">
+                <fieldset class="swatches" aria-label="background color"></fieldset>
+                <h2 id="palette-title">download palette</h2>
+                <div id="downloads" data-qs-snap>
+                    <button type="button" value="1">png 1×</button>
+                    <button type="button" value="8">png 8×</button>
+                    <button type="button" value="32">png 32×</button>
+                    <button type="button" value="pal">jasc pal</button>
+                    <button type="button" value="ase">adobe ase</button>
+                    <button type="button" value="txt">paint.net txt</button>
+                    <button type="button" value="gpl">gimp gpl</button>
+                    <button type="button" value="hex">hex</button>
+                    <button type="button" value="copy">copy palette</button>
+                </div>
+            </section>
+            <section class="wallpaper" aria-labelledby="wallpaper-title">
+                <h2 id="wallpaper-title">wallpaper</h2>
                 <div class="screen">
                     <img alt="Shield wallpaper" />
                 </div>
-                <button type="button" class="primary">
-                    download wallpaper
-                </button>
+                <div class="wallpaper-actions">
+                    <fieldset class="wallpaper-picker" aria-label="background color"></fieldset>
+                    <button type="button" class="primary">
+                        download wallpaper
+                    </button>
+                </div>
             </section>
-            <section class="terminal" aria-label="Terminal">
+            <section class="terminal" aria-labelledby="terminal-title">
+                <h2 id="terminal-title">add to your terminal</h2>
                 <div class="window" data-qs-snap>
                     <div class="titlebar">
                         <div class="lights" aria-hidden="true">
