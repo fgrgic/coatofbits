@@ -1,0 +1,11 @@
+{
+	"name": "coatofbits",
+	"compatibility_date": "2026-07-29",
+	"build": {
+		"command": "bun run build:web"
+	},
+	"assets": {
+		"directory": "./dist"
+	},
+	"routes": [{ "pattern": "coatofbits.com", "custom_domain": true }]
+}

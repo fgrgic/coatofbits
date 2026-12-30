@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>coat of bits</title>
+        <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+        <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="./apple-touch-icon.png"
+        />
+        <meta property="og:title" content="coat of bits" />
+        <meta property="og:image" content="https://coatofbits.com/social.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="pixel art shield with cherries and wings"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+    </head>
+    <body>
+        <link rel="stylesheet" href="./site.css" />
+        <main>
+            <section class="hero">
+                <div class="generator" data-qs-snap>
+                    <header>
+                        <h1>coat of bits</h1>
+                        <div class="pickers-mode">
+                            <a href="https://picocherry.com">picocherry</a>
+                            <a href="https://github.com/fgrgic/coatofbits"
+                                >github</a
+                            >
+                        </div>
+                    </header>
+                    <div class="stage">
+                        <div class="art" data-qs-snap>
+                            <canvas id="avatar" aria-label="shield"></canvas>
+                        </div>
+                    </div>
+                    <div class="bar">
+                        <input
+                            data-qs-snap
+                            id="seed"
+                            autocomplete="off"
+                            autocapitalize="off"
+                            type="text"
+                            placeholder="seed"
+                            aria-label="seed"
+                            maxlength="128"
+                            spellcheck="false"
+                        /><button type="button" id="undo" disabled>undo</button
+                        ><button
+                            type="button"
+                            id="dice"
+                            title="random seed (space)"
+                        >
+                            random
+                        </button>
+                    </div>
+                    <div class="palette" data-qs-snap>
+                        <div class="swatches">
+                            <button type="button"></button
+                            ><button type="button"></button
+                            ><button type="button"></button
+                            ><button type="button"></button>
+                        </div>
+                        <select
+                            data-qs-snap
+                            id="format"
+                            title="download palette"
+                            aria-label="download palette"
+                        >
+                            <option value="" hidden>palette</option>
+                            <option value="1">png 1×</option>
+                            <option value="8">png 8×</option>
+                            <option value="32">png 32×</option>
+                            <option value="pal">jasc pal</option>
+                            <option value="ase">adobe ase</option>
+                            <option value="txt">paint.net txt</option>
+                            <option value="gpl">gimp gpl</option>
+                            <option value="hex">hex</option>
+                        </select>
+                    </div>
+
+                    <div class="actions">
+                        <div class="pickers">
+                            <button type="button" title="ink"></button
+                            ><button type="button" title="shadow"></button
+                            ><button type="button" title="accent"></button>
+                        </div>
+                        <div class="avatar-export">
+                            <label
+                                ><input
+                                    id="transparent"
+                                    type="checkbox"
+                                />transparent</label
+                            ><button type="button" class="primary" id="save">
+                                download avatar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="gridbox" data-qs-snap hidden>
+                <section class="wallpaper">
+                    <div class="row">
+                        <h2>wallpaper</h2>
+                        <label
+                            ><input id="caption" type="checkbox" />seed</label
+                        >
+                    </div>
+                    <div class="walls">
+                        <button type="button" title="download ink wallpaper">
+                            <canvas data-qs-snap></canvas></button
+                        ><button
+                            type="button"
+                            title="download accent wallpaper"
+                        >
+                            <canvas data-qs-snap></canvas>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="bottom">
+                    <div class="row">
+                        <h2>motd</h2>
+                        <select id="variant" aria-label="motd variant">
+                            <option>shield</option>
+                            <option>palette</option>
+                        </select>
+                    </div>
+                    <div class="terminal">
+                        <canvas data-qs-snap id="mini"></canvas>
+                        <div class="terminal-line">
+                            <div class="strip">
+                                <i></i><i></i><i></i><i></i>
+                            </div>
+                            <span id="name"></span><span id="detail"></span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <input
+                            class="subtitle"
+                            type="text"
+                            placeholder="subtitle"
+                            aria-label="subtitle"
+                            maxlength="128"
+                        /><button
+                            type="button"
+                            title="copy command to overwrite /etc/motd"
+                            id="copy"
+                        >
+                            copy</button
+                        ><button type="button" title="download motd" id="motd">
+                            download
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <script type="module" src="./main.ts"></script>
+    </body>
+</html>

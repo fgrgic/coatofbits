@@ -4,6 +4,9 @@
 "coatofbits":
   - changed-files:
       - any-glob-to-any-file: ["packages/coatofbits/**"]
+"website":
+  - changed-files:
+      - any-glob-to-any-file: ["packages/web/**", "wrangler.jsonc"]
 "docs":
   - changed-files:
       - any-glob-to-any-file: ["docs/**", "**/*.md", "**/*.mdx"]
