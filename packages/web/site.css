@@ -80,10 +80,24 @@ header {
     justify-content: space-between;
     margin-bottom: 18px;
 }
-.pickers-mode {
+footer {
     display: flex;
-    align-items: center;
-    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em 2em;
+    padding: 1em 16px calc(64 * var(--qs-px));
+    position: relative;
+}
+footer::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(48 * var(--qs-px));
+    background: var(--foreground);
+    mask: url("./dither.svg") repeat-x left bottom / calc(32 * var(--qs-px)) 100%;
+}
+:where(footer) a {
+    text-decoration: underline;
 }
 button,
 a,
@@ -111,6 +125,8 @@ select {
 :is(a, .bar button:enabled, select):is(:hover, :active) {
     background: var(--foreground);
     color: var(--background);
+}
+:is(a, select):is(:hover, :active) {
     box-shadow: 0 0 0 var(--qs-px) var(--foreground);
 }
 :focus-visible {
@@ -118,11 +134,11 @@ select {
     outline-offset: calc(2 * var(--qs-px));
 }
 .bar {
+    align-items: flex-end;
     border-bottom: var(--qs-px) solid currentColor;
     padding-bottom: calc(2 * var(--qs-px));
     gap: calc(2 * var(--qs-px));
 }
-#seed,
 .bar button,
 #format {
     padding-inline: calc(4 * var(--qs-px));
@@ -198,7 +214,7 @@ label:where(:has(input:enabled)):where(:hover, :active) {
     outline-color: var(--foreground);
 }
 .wallpaper {
-    text-align: center;
+    position: relative;
 }
 .screen {
     height: 100svh;
@@ -217,8 +233,9 @@ label:where(:has(input:enabled)):where(:hover, :active) {
     }
 }
 .wallpaper button {
-    display: inline-block;
-    margin: 24px auto;
+    position: absolute;
+    right: calc(8 * var(--qs-px));
+    bottom: calc(8 * var(--qs-px));
     padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
 }
 
@@ -400,9 +417,6 @@ input[type="checkbox"]:disabled {
             calc(12 * var(--qs-px)) / 1 "quanta-strike-12",
             monospace;
     }
-    .pickers-mode a:first-child {
-        display: none;
-    }
 
     .generator {
         width: min(100% - 32px, 816px);
@@ -430,9 +444,4 @@ input::placeholder {
 [data-copied] {
     outline: var(--qs-px) solid currentColor;
     outline-offset: 2px;
-}
-@media (max-width: 480px) {
-    .pickers-mode {
-        gap: 8px;
-    }
 }
