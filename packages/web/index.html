@@ -57,35 +57,38 @@
                             random
                         </button>
                     </div>
-                    <div class="stage">
-                        <button
-                            type="button"
-                            class="art"
-                            data-qs-snap
-                            aria-label="Generate random shield"
-                        >
-                            <canvas id="avatar" aria-label="shield"></canvas>
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        class="art"
+                        aria-label="Generate random shield"
+                    >
+                        <canvas id="avatar" data-qs-snap aria-label="shield"></canvas>
+                    </button>
                     <div class="avatar-export">
-                        <label
-                            ><input
-                                id="transparent"
-                                type="checkbox"
-                            />transparent</label
-                        ><button type="button" class="primary" id="save">
+                        <button type="button" class="primary" id="save">
                             download shield
                         </button>
+                        <button
+                            type="button"
+                            class="primary"
+                            id="export-toggle"
+                            aria-label="Shield background options"
+                            aria-expanded="false"
+                            aria-controls="shield-options"
+                        ></button>
+                        <div id="shield-options" hidden>
+                            <button type="button" aria-pressed="true">
+                                with background
+                            </button>
+                            <button type="button" aria-pressed="false" value="transparent">
+                                transparent png
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
             <section class="palette" aria-labelledby="palette-title">
-                <fieldset class="swatches" aria-label="background color">
-                    <button type="button"></button
-                    ><button type="button"></button
-                    ><button type="button"></button
-                    ><button type="button"></button>
-                </fieldset>
+                <fieldset class="swatches" aria-label="background color"></fieldset>
                 <h2 id="palette-title">download palette</h2>
                 <div id="downloads" data-qs-snap>
                     <button type="button" value="1">png 1×</button>
@@ -104,9 +107,12 @@
                 <div class="screen">
                     <img alt="Shield wallpaper" />
                 </div>
-                <button type="button" class="primary">
-                    download wallpaper
-                </button>
+                <div class="wallpaper-actions">
+                    <fieldset class="wallpaper-picker" aria-label="background color"></fieldset>
+                    <button type="button" class="primary">
+                        download wallpaper
+                    </button>
+                </div>
             </section>
             <section class="terminal" aria-labelledby="terminal-title">
                 <h2 id="terminal-title">add to your terminal</h2>

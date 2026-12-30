@@ -1,7 +1,7 @@
 @import "quanta-strike/20.css";
 @import "quanta-strike/10.css";
 @import "quanta-strike/12.css";
-@import "quanta-strike/14.css";
+@import "quanta-strike/16.css";
 
 * {
     box-sizing: border-box;
@@ -50,7 +50,7 @@ input {
     --qs-px: calc(1px * var(--qs-zoom));
     --cell: round(
         down,
-        min((100vw - 48px) / 32, 39px, max(8px, (100svh - 360px) / 32)),
+        min((100vw - 48px) / 32, 39px, max(8px, (100svh - 402px) / 32)),
         var(--qs-px)
     );
     color-scheme: light dark;
@@ -59,9 +59,6 @@ input {
 }
 body {
     margin: 0;
-}
-.art {
-    width: calc(32 * var(--cell));
 }
 .generator {
     width: min(1278px, 100% - 48px);
@@ -104,9 +101,7 @@ footer::after {
     text-decoration: underline;
 }
 button,
-a,
-label,
-input[type="checkbox"] {
+a {
     cursor: pointer;
 }
 button,
@@ -135,55 +130,51 @@ a:is(:hover, :active) {
     outline-offset: calc(2 * var(--qs-px));
 }
 .bar {
-    align-items: flex-end;
-    border-bottom: var(--qs-px) solid currentColor;
-    padding-bottom: calc(2 * var(--qs-px));
-    gap: calc(2 * var(--qs-px));
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: calc(2 * var(--qs-px)) calc(10 * var(--qs-px));
 }
 .bar button {
     padding-inline: calc(4 * var(--qs-px));
+    margin-inline: calc(-4 * var(--qs-px));
 }
 input[type="text"] {
     min-width: 0;
-    flex: 1;
+    flex: 1 0 100%;
+    padding-bottom: calc(2 * var(--qs-px));
+    border-bottom: var(--qs-px) solid currentColor;
     background: transparent;
 }
 .bar input:focus {
     outline: none;
 }
-.bar:has(#seed:focus) {
-    box-shadow: 0 var(--qs-px) currentColor;
-}
 
-.stage {
-    display: grid;
-    place-items: center;
-    flex: 1;
+.art {
+    flex: 1 0 auto;
     padding: 24px 0;
+    -webkit-tap-highlight-color: transparent;
 }
 canvas {
     image-rendering: pixelated;
     display: block;
 }
-.stage canvas {
-    width: 100%;
+.art canvas {
+    width: calc(32 * var(--cell));
 }
 
 .avatar-export {
-    justify-content: center;
-    margin-top: 18px;
+    position: relative;
+    align-self: center;
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
+    gap: var(--qs-px);
+    margin-top: 18px;
 }
-.primary,
-label:where(:has(input:enabled)):where(:hover, :active) {
+.primary {
     background: var(--foreground);
     color: var(--background);
 }
-.avatar-export > * {
-    min-height: calc(16 * var(--qs-px));
+.avatar-export > button {
+    min-height: max(44px, 16 * var(--qs-px));
     padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
 }
 .primary:is(:hover, :active) {
@@ -213,39 +204,41 @@ label:where(:has(input:enabled)):where(:hover, :active) {
         width: calc(108 * round(up, max(100vw / 108, 100svh / 192), 1px));
     }
 }
-.wallpaper button {
+.wallpaper-actions {
     position: absolute;
     right: calc(8 * var(--qs-px));
     bottom: calc(8 * var(--qs-px));
+    left: calc(8 * var(--qs-px));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: calc(6 * var(--qs-px));
+}
+.wallpaper-picker {
+    display: flex;
+    gap: calc(4 * var(--qs-px));
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.wallpaper-picker button {
+    width: calc(12 * var(--qs-px));
+    min-height: calc(12 * var(--qs-px));
+    font-size: 0;
+    border: var(--qs-px) solid var(--foreground);
+}
+.wallpaper-picker button:where([aria-pressed="true"]) {
+    outline: var(--qs-px) solid var(--foreground);
+    outline-offset: var(--qs-px);
+}
+.wallpaper-picker button:where(:hover, :focus-visible) {
+    box-shadow: inset 0 0 0 var(--qs-px) currentColor;
+}
+.wallpaper-actions .primary {
     padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
 }
 
-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-.avatar-export label {
-    gap: round(up, 10px, var(--qs-px));
-    padding-left: calc(3 * var(--qs-px));
-}
-input[type="checkbox"] {
-    appearance: none;
-    margin: 0;
-    width: calc(10 * var(--qs-px));
-    height: calc(10 * var(--qs-px));
-    border: var(--qs-px) solid currentColor;
-    border-radius: 0;
-}
-input[type="checkbox"]:checked {
-    background: currentColor;
-    background-clip: content-box;
-    padding: var(--qs-px);
-}
-input[type="checkbox"]:disabled {
-    color: var(--accent);
-    cursor: default;
-}
 .palette {
     text-align: center;
     padding-bottom: calc(24 * var(--qs-px));
@@ -305,6 +298,12 @@ input[type="checkbox"]:disabled {
     margin: 0 auto;
     gap: calc(3 * var(--qs-px));
 }
+#shield-options > button {
+    display: flex;
+    width: 100%;
+    min-height: max(44px, 16 * var(--qs-px));
+    gap: calc(3 * var(--qs-px));
+}
 #downloads button {
     border: var(--qs-px) solid currentColor;
     min-height: calc(22 * var(--qs-px));
@@ -318,6 +317,14 @@ input[type="checkbox"]:disabled {
     border-color: var(--foreground);
 }
 @media (max-width: 680px) {
+    h2 {
+        text-align: left;
+        justify-self: start;
+    }
+    .palette h2,
+    .wallpaper h2 {
+        margin-left: 16px;
+    }
     #downloads {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -387,6 +394,10 @@ input[type="checkbox"]:disabled {
 #copy {
     justify-content: flex-start;
 }
+#command {
+    min-width: 13ch;
+    text-align: left;
+}
 #copy:is(:hover, :focus-visible) #command {
     text-decoration: underline;
 }
@@ -413,7 +424,7 @@ input[type="checkbox"]:disabled {
         --qs-zoom: 2;
         --cell: round(
             down,
-            min((100vw - 32px) / 32, max(8px, (100svh - 300px) / 32)),
+            min((100vw - 32px) / 32, max(8px, (100svh - 330px) / 32)),
             var(--qs-px)
         );
     }
@@ -422,7 +433,7 @@ input[type="checkbox"]:disabled {
     }
     #seed {
         font:
-            calc(14 * var(--qs-px)) / 1 "quanta-strike-14",
+            calc(16 * var(--qs-px)) / 1 "quanta-strike-16",
             monospace;
     }
 
@@ -434,15 +445,47 @@ input[type="checkbox"]:disabled {
     .terminal {
         padding: 8px;
     }
-    .avatar-export > * {
+    .terminal h2 {
+        margin-left: 8px;
+    }
+    .avatar-export > button {
         padding: 4px 8px;
     }
 }
-[hidden] {
-    display: none;
-}
-
 input::placeholder {
     color: inherit;
     opacity: 1;
+}
+
+#export-toggle {
+    width: max(44px, 16 * var(--qs-px));
+    padding: 0;
+}
+#export-toggle::after {
+    content: "";
+    width: calc(5 * var(--qs-px));
+    height: calc(3 * var(--qs-px));
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 100% 33%, 80% 33%, 80% 67%, 60% 67%, 60% 100%, 40% 100%, 40% 67%, 20% 67%, 20% 33%, 0 33%);
+}
+#export-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+#shield-options {
+    position: absolute;
+    inset: auto 0 calc(100% + 2 * var(--qs-px));
+    background: var(--background);
+    border: var(--qs-px) solid var(--foreground);
+}
+#shield-options button::before {
+    content: "✓";
+    visibility: hidden;
+}
+#shield-options button[aria-pressed="true"]::before {
+    visibility: visible;
+}
+#shield-options button:is(:hover, :focus-visible) {
+    background: var(--foreground);
+    color: var(--background);
+    outline-offset: calc(-2 * var(--qs-px));
 }
