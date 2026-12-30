@@ -1,6 +1,10 @@
+[![coat of bits](https://coatofbits.com/social.png)](https://coatofbits.com)
+
 # coat of bits
 
 Turn any text into a pixel art crest. Works in browsers, Node and Bun.
+
+Try the [live generator at coatofbits.com](https://coatofbits.com).
 
 ```sh
 npm install coatofbits
@@ -11,7 +15,8 @@ npm install coatofbits
 ```ts
 import { crest } from "coatofbits";
 
-const avatar = await crest("fran").png(10);
+const seed = "princess-donut";
+const avatar = await crest(seed).png(10);
 ```
 
 This returns a transparent 320×320 PNG. The same seed gives the same crest within a release.
@@ -21,7 +26,7 @@ This returns a transparent 320×320 PNG. The same seed gives the same crest with
 Pick a base color or emblem. The seed fills in the rest.
 
 ```ts
-const shield = crest("fran", { color: "#eb6039", emblem: "skull" });
+const shield = crest(seed, { color: "#eb6039", emblem: "skull" });
 ```
 
 Changing the color keeps the artwork and harmony. The accent may be lighter, darker or less saturated than the input.
@@ -29,7 +34,7 @@ Changing the color keeps the artwork and harmony. The accent may be lighter, dar
 ## Wallpaper and terminal
 
 ```ts
-const desktop = await shield.wallpaper({ name: "fran" }).png(10);
+const desktop = await shield.wallpaper({ name: "Princess Donut" }).png(10);
 console.log(shield.terminal().join("\n"));
 ```
 
