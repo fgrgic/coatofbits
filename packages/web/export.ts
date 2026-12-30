@@ -5,11 +5,18 @@ export const roles = ["ink", "shadow", "accent", "highlight"] as const;
 const rgb = (hex: string) =>
 	[1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
 
-export function motd(icon: ReturnType<typeof crest>, name: string) {
-	const seed = Array.from(name)
+function cleanSeed(name: string) {
+	return Array.from(name)
 		.filter((c) => c.charCodeAt(0) >= 32 && c.charCodeAt(0) !== 127)
-		.join("")
-		.replaceAll("'", "'\\''");
+		.join("");
+}
+
+export function motdFile(icon: ReturnType<typeof crest>, name: string) {
+	return `${icon.terminal().join("\n")}\n${cleanSeed(name)}\n\n`;
+}
+
+export function motd(icon: ReturnType<typeof crest>, name: string) {
+	const seed = cleanSeed(name).replaceAll("'", "'\\''");
 	const shield = icon.terminal().join("\\n").replaceAll("\x1b", "\\033");
 	return `printf '${shield}\\n%s\\n\\n' '${seed}'`;
 }

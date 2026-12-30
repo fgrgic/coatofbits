@@ -1,7 +1,7 @@
 import { qsSnap } from "quanta-strike/snap.js";
 import { crest } from "../coatofbits/src";
 import { background } from "../coatofbits/src/art";
-import { avatarPng, motd, paletteFile, roles } from "./export";
+import { avatarPng, motd, motdFile, paletteFile, roles } from "./export";
 import { download, draw, png } from "./image";
 
 function get<T extends HTMLElement = HTMLElement>(selector: string) {
@@ -121,9 +121,14 @@ get(".wallpaper .primary").onclick = () => {
 	link.download = "wallpaper.png";
 	link.click();
 };
-const promptButton = get("#copy");
-promptButton.onclick = () =>
-	copy(get("#command"), motd(icon, seed.value), "copy command");
+const snippet = get("#motd");
+const copyButton = get("#copy-motd");
+get("#copy").onclick = () =>
+	copy(get("#command"), motd(icon, seed.value), "copy preview");
+get("#download-motd").onclick = () =>
+	download("coatofbits.ans", motdFile(icon, seed.value));
+copyButton.onclick = () =>
+	copy(copyButton, snippet.textContent, "copy command");
 for (const option of get("#downloads").querySelectorAll("button")) {
 	option.onclick = () => {
 		const colors = roles.map((role) => icon.palette[role]);
@@ -159,9 +164,6 @@ function render() {
 	});
 	draw(mini, icon.pixels, 32);
 	get("#name").textContent = seed.value;
-	document.querySelectorAll(".prompt .user").forEach((user) => {
-		user.textContent = seed.value || "guest";
-	});
 }
 function roll() {
 	let next = random();

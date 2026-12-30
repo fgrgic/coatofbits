@@ -341,9 +341,12 @@ canvas {
 		calc(10 * var(--qs-px)) / 1 "quanta-strike-10-mono",
 		monospace;
 }
+.snippet,
 .window {
 	width: round(down, min(100%, 80ch + 2em + 2 * var(--qs-px)), var(--qs-px));
 	min-width: 0;
+}
+.window {
 	background: var(--ink);
 	border: var(--qs-px) solid var(--highlight);
 	box-shadow: calc(3 * var(--qs-px)) calc(3 * var(--qs-px)) var(--shadow);
@@ -373,8 +376,34 @@ canvas {
 .lights i:where(:nth-child(2)) {
 	background: var(--accent);
 }
-.prompt code {
+.snippet {
+	color: var(--foreground);
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+#download-motd {
+	display: block;
+	margin: 1em auto 0;
+	padding: 0.4em 1em;
+	min-height: 44px;
+}
+.motd-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	background: var(--ink);
+	color: var(--highlight);
+	padding: 0.5em 1em;
+}
+#motd {
 	font: inherit;
+	user-select: all;
+}
+#copy-motd {
+	color: var(--accent);
+	text-decoration: underline;
+	min-height: 44px;
 }
 .terminal canvas {
 	width: round(down, min(100%, 64svh, 512px), 32px);

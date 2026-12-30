@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { crest } from "../coatofbits/src";
-import { avatarPng, motd, paletteFile, roles } from "./export";
+import { avatarPng, motd, motdFile, paletteFile, roles } from "./export";
 
 const icon = crest("avalon");
 test("MOTD prints only the shield and seed", () => {
@@ -9,7 +9,8 @@ test("MOTD prints only the shield and seed", () => {
 		["a'b\n\\%s", "a'b\\%s"],
 	]) {
 		const result = Bun.spawnSync(["/bin/sh", "-c", motd(icon, seed)]);
-		expect(result.stdout.toString()).toBe(
+		expect(result.stdout.toString()).toBe(motdFile(icon, seed));
+		expect(motdFile(icon, seed)).toBe(
 			`${icon.terminal().join("\n")}\n${expected}\n\n`,
 		);
 	}

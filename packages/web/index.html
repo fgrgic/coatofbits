@@ -115,28 +115,34 @@
                 </div>
             </section>
             <section class="terminal" aria-labelledby="terminal-title">
-                <h2 id="terminal-title">add to your terminal</h2>
+                <h2 id="terminal-title">terminal</h2>
                 <div class="window" data-qs-snap>
                     <div class="titlebar">
                         <div class="lights" aria-hidden="true">
                             <i></i><i></i><i></i>
                         </div>
-                        Terminal
-                    </div>
-                    <div class="prompt">
-                        <span><span class="user"></span>@coatofbits:~$</span>
-                        <code>whoami</code>
+                        New session
                     </div>
                     <canvas id="mini" aria-label="Terminal shield"></canvas>
                     <div id="name"></div>
                     <button class="prompt" type="button" id="copy">
-                        <span aria-hidden="true"
-                            ><span class="user"></span>@coatofbits:~$</span
-                        >
+                        <span aria-hidden="true">guest@coatofbits:~$</span>
                         <span id="command" aria-live="polite"
-                            >copy command</span
+                            >copy preview</span
                         >
                     </button>
+                </div>
+                <div class="snippet">
+                    <button class="primary" type="button" id="download-motd">
+                        download ANSI art
+                    </button>
+                    <p>Save to your home folder and paste this line at the top of ~/.zshrc or ~/.bashrc.</p>
+                    <div class="motd-line">
+                        <code id="motd">[ -t 1 ] &amp;&amp; cat ~/coatofbits.ans</code>
+                        <button type="button" id="copy-motd" aria-live="polite">
+                            copy command
+                        </button>
+                    </div>
                 </div>
             </section>
         </main>
