@@ -1,6 +1,7 @@
 @import "quanta-strike/20.css";
 @import "quanta-strike/10.css";
 @import "quanta-strike/12.css";
+@import "quanta-strike/14.css";
 
 * {
     box-sizing: border-box;
@@ -25,8 +26,7 @@ a {
     text-decoration: none;
 }
 button,
-input,
-select {
+input {
     font: inherit;
     border: none;
     background: none;
@@ -69,6 +69,7 @@ body {
     padding: 24px 0 30px;
 }
 header,
+header nav,
 .bar,
 .actions,
 .swatches,
@@ -79,6 +80,9 @@ header,
 header {
     justify-content: space-between;
     margin-bottom: 18px;
+}
+header nav {
+    gap: calc(8 * var(--qs-px));
 }
 footer {
     display: flex;
@@ -101,18 +105,15 @@ footer::after {
 }
 button,
 a,
-select,
 label,
 input[type="checkbox"] {
     cursor: pointer;
 }
 button,
-select,
 input {
     color: inherit;
 }
-button,
-select {
+button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -122,11 +123,11 @@ select {
 #undo:disabled {
     visibility: hidden;
 }
-:is(a, .bar button:enabled, select):is(:hover, :active) {
+:is(a, .bar button:enabled):is(:hover, :active) {
     background: var(--foreground);
     color: var(--background);
 }
-:is(a, select):is(:hover, :active) {
+a:is(:hover, :active) {
     box-shadow: 0 0 0 var(--qs-px) var(--foreground);
 }
 :focus-visible {
@@ -139,8 +140,7 @@ select {
     padding-bottom: calc(2 * var(--qs-px));
     gap: calc(2 * var(--qs-px));
 }
-.bar button,
-#format {
+.bar button {
     padding-inline: calc(4 * var(--qs-px));
 }
 input[type="text"] {
@@ -151,7 +151,7 @@ input[type="text"] {
 .bar input:focus {
     outline: none;
 }
-.bar:focus-within {
+.bar:has(#seed:focus) {
     box-shadow: 0 var(--qs-px) currentColor;
 }
 
@@ -268,14 +268,60 @@ input[type="checkbox"]:disabled {
 .palette {
     display: flex;
     align-self: flex-start;
-    gap: var(--qs-px);
+    z-index: 1;
+}
+.formats {
+    position: relative;
 }
 #format {
-    appearance: none;
-    width: calc(9ch + 8 * var(--qs-px));
-    height: calc(16 * var(--qs-px));
-    line-height: 1;
-    border-radius: 0;
+    height: 100%;
+    padding-inline: calc(4 * var(--qs-px));
+    gap: calc(3 * var(--qs-px));
+    background: var(--foreground);
+    color: var(--background);
+}
+#format::after {
+    content: "";
+    width: calc(5 * var(--qs-px));
+    height: calc(3 * var(--qs-px));
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 100% 33.333%, 80% 33.333%, 80% 66.667%, 60% 66.667%, 60% 100%, 40% 100%, 40% 66.667%, 20% 66.667%, 20% 33.333%, 0 33.333%);
+}
+@media (min-width: 561px) {
+    #format {
+        padding-bottom: var(--qs-px);
+    }
+    #format::after {
+        margin-top: var(--qs-px);
+    }
+}
+#format[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+#format:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    outline: var(--qs-px) solid currentColor;
+    outline-offset: calc(-2 * var(--qs-px));
+}
+#downloads {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: max-content;
+    min-width: 100%;
+    border: var(--qs-px) solid var(--foreground);
+    background: var(--background);
+}
+.formats :where(#downloads) button {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: calc(20 * var(--qs-px));
+    padding-inline: calc(4 * var(--qs-px));
+}
+:where(#downloads) button:is(:hover, :focus-visible) {
+    outline: none;
+    color: var(--background);
+    background: var(--foreground);
 }
 .swatches {
     display: grid;
@@ -312,10 +358,6 @@ input[type="checkbox"]:disabled {
     .swatches button:focus {
         flex: 0 0 calc(48 * var(--qs-px));
         font-size: calc(10 * var(--qs-px));
-    }
-    #format {
-        width: calc(8ch + 8 * var(--qs-px));
-        height: calc(20 * var(--qs-px));
     }
 }
 .terminal {
@@ -412,9 +454,12 @@ input[type="checkbox"]:disabled {
             var(--qs-px)
         );
     }
+    header {
+        margin-bottom: calc(14 * var(--qs-px));
+    }
     #seed {
         font:
-            calc(12 * var(--qs-px)) / 1 "quanta-strike-12",
+            calc(14 * var(--qs-px)) / 1 "quanta-strike-14",
             monospace;
     }
 

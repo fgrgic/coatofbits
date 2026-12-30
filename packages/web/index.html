@@ -28,9 +28,14 @@
                 <div class="generator" data-qs-snap>
                     <header>
                         <h1>coat of bits</h1>
-                        <a href="https://github.com/fgrgic/coatofbits"
-                            >github</a
-                        >
+                        <nav>
+                            <a href="https://www.npmjs.com/package/coatofbits"
+                                >npm</a
+                            >
+                            <a href="https://github.com/fgrgic/coatofbits"
+                                >github</a
+                            >
+                        </nav>
                     </header>
                     <div class="bar">
                         <input
@@ -59,22 +64,27 @@
                             ><button type="button"></button
                             ><button type="button"></button>
                         </div>
-                        <select
-                            data-qs-snap
-                            id="format"
-                            title="download palette"
-                            aria-label="download palette"
-                        >
-                            <option value="" hidden>palette</option>
-                            <option value="1">png 1×</option>
-                            <option value="8">png 8×</option>
-                            <option value="32">png 32×</option>
-                            <option value="pal">jasc pal</option>
-                            <option value="ase">adobe ase</option>
-                            <option value="txt">paint.net txt</option>
-                            <option value="gpl">gimp gpl</option>
-                            <option value="hex">hex</option>
-                        </select>
+                        <div class="formats">
+                            <button
+                                type="button"
+                                id="format"
+                                aria-expanded="false"
+                                aria-controls="downloads"
+                                aria-label="download palette"
+                            >
+                                palette
+                            </button>
+                            <div id="downloads" hidden>
+                                <button type="button" value="1">png 1×</button>
+                                <button type="button" value="8">png 8×</button>
+                                <button type="button" value="32">png 32×</button>
+                                <button type="button" value="pal">jasc pal</button>
+                                <button type="button" value="ase">adobe ase</button>
+                                <button type="button" value="txt">paint.net txt</button>
+                                <button type="button" value="gpl">gimp gpl</button>
+                                <button type="button" value="hex">hex</button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="stage">
