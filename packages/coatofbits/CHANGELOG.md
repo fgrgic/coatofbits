@@ -1,5 +1,12 @@
 # coatofbits
 
+## 0.2.1
+
+### Patch Changes
+
+- a44a453: add new emblem and ornament artwork
+- 5c03901: update emblem-acorn artwork
+
 ## 0.2.0
 
 ### Minor Changes
