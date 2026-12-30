@@ -60,19 +60,15 @@ body {
 .art {
     width: calc(32 * var(--cell));
 }
-.generator,
-.gridbox {
+.generator {
     width: min(1278px, 100% - 48px);
     margin: auto;
-}
-.generator {
     min-height: 100svh;
     display: flex;
     flex-direction: column;
     padding: 24px 0 30px;
 }
 header,
-.row,
 .bar,
 .actions,
 .swatches,
@@ -80,11 +76,8 @@ header,
     display: flex;
     align-items: center;
 }
-header,
-.row {
-    justify-content: space-between;
-}
 header {
+    justify-content: space-between;
     margin-bottom: 18px;
 }
 .pickers-mode {
@@ -115,7 +108,7 @@ select {
 #undo:disabled {
     visibility: hidden;
 }
-:is(a, .bar button:enabled, select, #copy, #motd):is(:hover, :active) {
+:is(a, .bar button:enabled, select):is(:hover, :active) {
     background: var(--foreground);
     color: var(--background);
     box-shadow: 0 0 0 var(--qs-px) var(--foreground);
@@ -146,14 +139,6 @@ input[type="text"] {
     box-shadow: 0 var(--qs-px) currentColor;
 }
 
-.gridbox {
-    display: grid;
-    grid-template-columns: 818px minmax(0, 1fr);
-
-    gap: 32px 48px;
-    padding: 48px 0;
-    align-items: start;
-}
 .stage {
     display: grid;
     place-items: center;
@@ -317,49 +302,88 @@ input[type="checkbox"]:disabled {
     }
 }
 .terminal {
-    color-scheme: dark;
-    background: var(--ink);
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    grid-template-columns: minmax(0, 1fr);
     color: var(--highlight);
-    padding: 16px;
-    margin: 12px 0;
-    overflow: auto;
-    white-space: pre;
-    font:
-        10px / 10px "quanta-strike-10-mono",
-        monospace;
+    padding: 32px 16px;
+    font: calc(10 * var(--qs-px)) / 1 "quanta-strike-10-mono", monospace;
+}
+.window {
+    width: round(down, min(100%, 80ch + 2em + 2 * var(--qs-px)), var(--qs-px));
+    min-width: 0;
+    background: var(--ink);
+    border: var(--qs-px) solid var(--highlight);
+    box-shadow: calc(3 * var(--qs-px)) calc(3 * var(--qs-px)) var(--shadow);
+    padding: 0 1em 1em;
+}
+.titlebar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background: var(--highlight);
+    color: var(--ink);
+    margin: 0 -1em 1em;
+    padding: 0.5em;
+}
+.lights {
+    display: flex;
+    gap: calc(3 * var(--qs-px));
+}
+.lights i {
+    width: calc(6 * var(--qs-px));
+    aspect-ratio: 1;
+    background: var(--ink);
+}
+.lights i:where(:first-child) {
+    background: var(--shadow);
+}
+.lights i:where(:nth-child(2)) {
+    background: var(--accent);
+}
+.prompt code {
+    font: inherit;
 }
 .terminal canvas {
-    width: 320px;
+    width: round(down, min(100%, 64svh, 512px), 32px);
 }
-@media (max-width: 367px) {
-    .terminal canvas {
-        width: 256px;
-    }
-}
-.terminal-line,
-.strip {
+.prompt {
     display: flex;
+    gap: 1ch;
+    flex-wrap: wrap;
+    align-items: center;
 }
-.terminal-line {
-    width: max-content;
-}
-.strip {
-    margin-right: 5px;
-}
-.strip i {
-    width: 10px;
-    height: 10px;
-}
-#detail {
+.prompt > :first-child {
+    overflow-wrap: anywhere;
     color: var(--accent);
 }
-.subtitle {
-    border-bottom: var(--qs-px) solid currentColor;
+#name {
+    margin-bottom: 1em;
+    overflow-wrap: anywhere;
 }
-@media (max-width: 1280px) {
-    .gridbox {
-        grid-template-columns: 100%;
-        max-width: 818px;
+#copy {
+    justify-content: flex-start;
+}
+#copy:is(:hover, :focus-visible) #command {
+    text-decoration: underline;
+}
+#command::after {
+    content: "";
+    display: inline-block;
+    width: 1ch;
+    height: 1em;
+    vertical-align: bottom;
+    background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+    #command::after {
+        animation: blink 1.2s steps(1) infinite;
+    }
+    @keyframes blink {
+        50% {
+            visibility: hidden;
+        }
     }
 }
 @media (max-width: 863px) {
@@ -380,12 +404,7 @@ input[type="checkbox"]:disabled {
         display: none;
     }
 
-    .gridbox {
-        grid-template-columns: 100%;
-        max-width: 400px;
-    }
-    .generator,
-    .gridbox {
+    .generator {
         width: min(100% - 32px, 816px);
     }
 }

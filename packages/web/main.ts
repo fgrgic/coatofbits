@@ -12,14 +12,10 @@ function get<T extends HTMLElement = HTMLElement>(selector: string) {
 const seed = get<HTMLInputElement>("#seed");
 const undo = get<HTMLButtonElement>("#undo");
 const previousSeeds: string[] = [];
-const variant = get<HTMLSelectElement>("#variant");
 const format = get<HTMLSelectElement>("#format");
-const subtitle = get<HTMLInputElement>(".subtitle");
 const avatar = get<HTMLCanvasElement>("#avatar");
-const previews = get(".gridbox");
 const mini = get<HTMLCanvasElement>("#mini");
 const pickers = document.querySelectorAll<HTMLButtonElement>(".pickers button");
-const strip = document.querySelectorAll<HTMLElement>(".strip i");
 const swatches =
 	document.querySelectorAll<HTMLButtonElement>(".swatches button");
 const titles =
@@ -51,12 +47,14 @@ let selected: (typeof backgrounds)[number] | undefined;
 systemDark.onchange = updateBackground;
 const root = document.documentElement;
 qsSnap();
-async function copy(button: HTMLElement, value: string) {
+async function copy(button: HTMLElement, value: string, label?: HTMLElement) {
 	try {
 		await navigator.clipboard.writeText(value);
-		button.dataset.copied = "true";
+		if (label) label.textContent = "copied";
+		else button.dataset.copied = "true";
 		setTimeout(() => {
-			delete button.dataset.copied;
+			if (label) label.textContent = "copy command";
+			else delete button.dataset.copied;
 		}, 1000);
 	} catch {
 		window.prompt("copy", value);
@@ -112,15 +110,9 @@ get(".wallpaper button").onclick = () => {
 	link.download = "wallpaper.png";
 	link.click();
 };
-function updateTerminal() {
-	mini.hidden = variant.selectedIndex !== 0;
-	get("#name").textContent = seed.value;
-	get("#detail").textContent = subtitle.value ? ` · ${subtitle.value}` : "";
-	const result = motd(icon, seed.value, !mini.hidden, subtitle.value);
-	get("#copy").onclick = (e) =>
-		copy(e.currentTarget as HTMLElement, result.command);
-	get("#motd").onclick = () => download("motd", result.raw);
-}
+const promptButton = get("#copy");
+promptButton.onclick = () =>
+	copy(promptButton, motd(icon, seed.value), get("#command"));
 function render() {
 	icon = crest(seed.value);
 	const colors = roles.map((role) => icon.palette[role]);
@@ -145,13 +137,11 @@ function render() {
 		else download(`palette.${ext}`, paletteFile(colors, ext));
 		format.selectedIndex = 0;
 	};
-	if (!previews.hidden) {
-		draw(mini, icon.pixels, 32);
-		strip.forEach((block, i) => {
-			block.style.background = colors[i];
-		});
-		updateTerminal();
-	}
+	draw(mini, icon.pixels, 32);
+	get("#name").textContent = seed.value;
+	document.querySelectorAll(".prompt .user").forEach((user) => {
+		user.textContent = seed.value || "guest";
+	});
 }
 function roll() {
 	let next = random();
@@ -178,7 +168,6 @@ pickers.forEach((button, i) => {
 	};
 });
 seed.oninput = render;
-variant.onchange = subtitle.oninput = updateTerminal;
 get("#save").onclick = async () =>
 	download(
 		"avatar.png",

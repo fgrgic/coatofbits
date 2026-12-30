@@ -117,43 +117,26 @@
                     download wallpaper
                 </button>
             </section>
-            <div class="gridbox" data-qs-snap hidden>
-                <section class="bottom">
-                    <div class="row">
-                        <h2>motd</h2>
-                        <select id="variant" aria-label="motd variant">
-                            <option>shield</option>
-                            <option>palette</option>
-                        </select>
-                    </div>
-                    <div class="terminal">
-                        <canvas data-qs-snap id="mini"></canvas>
-                        <div class="terminal-line">
-                            <div class="strip">
-                                <i></i><i></i><i></i><i></i>
-                            </div>
-                            <span id="name"></span><span id="detail"></span>
+            <section class="terminal" aria-label="Terminal">
+                <div class="window" data-qs-snap>
+                    <div class="titlebar">
+                        <div class="lights" aria-hidden="true">
+                            <i></i><i></i><i></i>
                         </div>
+                        Terminal
                     </div>
-                    <div class="actions">
-                        <input
-                            class="subtitle"
-                            type="text"
-                            placeholder="subtitle"
-                            aria-label="subtitle"
-                            maxlength="128"
-                        /><button
-                            type="button"
-                            title="copy command to overwrite /etc/motd"
-                            id="copy"
-                        >
-                            copy</button
-                        ><button type="button" title="download motd" id="motd">
-                            download
-                        </button>
+                    <div class="prompt">
+                        <span><span class="user"></span>@coatofbits:~$</span>
+                        <code>whoami</code>
                     </div>
-                </section>
-            </div>
+                    <canvas id="mini" aria-label="Terminal shield"></canvas>
+                    <div id="name"></div>
+                    <button class="prompt" type="button" id="copy">
+                        <span aria-hidden="true"><span class="user"></span>@coatofbits:~$</span>
+                        <span id="command" aria-live="polite">copy command</span>
+                    </button>
+                </div>
+            </section>
         </main>
         <script type="module" src="./main.ts"></script>
     </body>
