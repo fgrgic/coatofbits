@@ -10,4 +10,4 @@ jobs:
       contents: read
     uses: fgrgic/workflows/.github/workflows/changeset-check.yaml@v1
     with:
-      paths: "^packages/"
+      paths: "^packages/coatofbits/"
