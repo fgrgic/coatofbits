@@ -16,7 +16,7 @@
     },
     "packages/coatofbits": {
       "name": "coatofbits",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "dependencies": {
         "hextimator": "0.16.0",
       },

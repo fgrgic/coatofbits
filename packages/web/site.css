@@ -4,488 +4,503 @@
 @import "quanta-strike/16.css";
 
 * {
-    box-sizing: border-box;
+	box-sizing: border-box;
 }
 body {
-    font:
-        calc(10 * var(--qs-px)) / 1 "quanta-strike-10",
-        monospace;
+	font:
+		calc(10 * var(--qs-px)) / 1 "quanta-strike-10",
+		monospace;
 }
 h1,
 h2 {
-    margin: 0;
-    font: inherit;
+	margin: 0;
+	font: inherit;
 }
 h2 {
-    text-align: center;
-    color: var(--foreground);
-    margin-bottom: calc(10 * var(--qs-px));
-    font:
-        calc(12 * var(--qs-px)) / 1 "quanta-strike-12",
-        monospace;
+	text-align: center;
+	color: var(--foreground);
+	margin-bottom: calc(10 * var(--qs-px));
+	font:
+		calc(12 * var(--qs-px)) / 1 "quanta-strike-12",
+		monospace;
 }
 a {
-    color: inherit;
-    text-decoration: none;
+	color: inherit;
+	text-decoration: none;
 }
 button,
 input {
-    font: inherit;
-    border: none;
-    background: none;
-    padding: 0;
+	font: inherit;
+	border: none;
+	background: none;
+	padding: 0;
 }
 #dice,
 .art {
-    touch-action: manipulation;
+	touch-action: manipulation;
 }
 #seed {
-    font:
-        calc(20 * var(--qs-px)) / 1 "quanta-strike-20",
-        monospace;
-    caret-color: currentColor;
+	font:
+		calc(20 * var(--qs-px)) / 1 "quanta-strike-20",
+		monospace;
+	caret-color: currentColor;
 }
 :root {
-    --qs-zoom: 3;
-    --qs-px: calc(1px * var(--qs-zoom));
-    --cell: round(
-        down,
-        min((100vw - 48px) / 32, 39px, max(8px, (100svh - 402px) / 32)),
-        var(--qs-px)
-    );
-    color-scheme: light dark;
-    color: var(--foreground);
-    background: var(--background);
+	--qs-zoom: 3;
+	--qs-px: calc(1px * var(--qs-zoom));
+	--cell: round(
+		down,
+		min((100vw - 48px) / 32, 39px, max(8px, (100svh - 402px) / 32)),
+		var(--qs-px)
+	);
+	color-scheme: light dark;
+	color: var(--foreground);
+	background: var(--background);
 }
 body {
-    margin: 0;
+	margin: 0;
 }
 .generator {
-    width: min(1278px, 100% - 48px);
-    margin: auto;
-    min-height: calc(100svh - 20 * var(--qs-px));
-    display: flex;
-    flex-direction: column;
-    padding: 24px 0 30px;
+	width: min(1278px, 100% - 48px);
+	margin: auto;
+	min-height: calc(100svh - 20 * var(--qs-px));
+	display: flex;
+	flex-direction: column;
+	padding: 24px 0 30px;
 }
 header,
 header nav,
 .bar {
-    display: flex;
-    align-items: center;
+	display: flex;
+	align-items: center;
 }
 header {
-    justify-content: space-between;
-    margin-bottom: 18px;
+	justify-content: space-between;
+	margin-bottom: 18px;
 }
 header nav {
-    gap: calc(8 * var(--qs-px));
+	gap: calc(8 * var(--qs-px));
 }
 footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5em 2em;
-    padding: 1em 16px calc(64 * var(--qs-px));
-    position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5em 2em;
+	padding: 1em 16px calc(64 * var(--qs-px));
+	position: relative;
 }
 footer::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: calc(48 * var(--qs-px));
-    background: var(--foreground);
-    mask: url("./dither.svg") repeat-x left bottom / calc(32 * var(--qs-px)) 100%;
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: calc(48 * var(--qs-px));
+	background: var(--foreground);
+	mask: url("./dither.svg") repeat-x left bottom / calc(32 * var(--qs-px)) 100%;
 }
 :where(footer) a {
-    text-decoration: underline;
+	text-decoration: underline;
 }
 button,
 a {
-    cursor: pointer;
+	cursor: pointer;
 }
 button,
 input {
-    color: inherit;
+	color: inherit;
 }
 button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: calc(16 * var(--qs-px));
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	min-height: calc(16 * var(--qs-px));
 }
 #undo:disabled {
-    visibility: hidden;
+	visibility: hidden;
 }
 :is(a, .bar button:enabled):is(:hover, :active) {
-    background: var(--foreground);
-    color: var(--background);
+	background: var(--foreground);
+	color: var(--background);
 }
 a:is(:hover, :active) {
-    box-shadow: 0 0 0 var(--qs-px) var(--foreground);
+	box-shadow: 0 0 0 var(--qs-px) var(--foreground);
 }
 :focus-visible {
-    outline: var(--qs-px) solid currentColor;
-    outline-offset: calc(2 * var(--qs-px));
+	outline: var(--qs-px) solid currentColor;
+	outline-offset: calc(2 * var(--qs-px));
 }
 .bar {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: calc(2 * var(--qs-px)) calc(10 * var(--qs-px));
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: calc(2 * var(--qs-px)) calc(10 * var(--qs-px));
 }
 .bar button {
-    padding-inline: calc(4 * var(--qs-px));
-    margin-inline: calc(-4 * var(--qs-px));
+	padding-inline: calc(4 * var(--qs-px));
+	margin-inline: calc(-4 * var(--qs-px));
 }
 input[type="text"] {
-    min-width: 0;
-    flex: 1 0 100%;
-    padding-bottom: calc(2 * var(--qs-px));
-    border-bottom: var(--qs-px) solid currentColor;
-    background: transparent;
+	min-width: 0;
+	flex: 1 0 100%;
+	padding-bottom: calc(2 * var(--qs-px));
+	border-bottom: var(--qs-px) solid currentColor;
+	background: transparent;
 }
 .bar input:focus {
-    outline: none;
+	outline: none;
 }
 
 .art {
-    flex: 1 0 auto;
-    padding: 24px 0;
-    -webkit-tap-highlight-color: transparent;
+	flex: 1 0 auto;
+	padding: 24px 0;
+	-webkit-tap-highlight-color: transparent;
 }
 canvas {
-    image-rendering: pixelated;
-    display: block;
+	image-rendering: pixelated;
+	display: block;
 }
 .art canvas {
-    width: calc(32 * var(--cell));
+	width: calc(32 * var(--cell));
 }
 
 .avatar-export {
-    position: relative;
-    align-self: center;
-    display: flex;
-    gap: var(--qs-px);
-    margin-top: 18px;
+	position: relative;
+	align-self: center;
+	display: flex;
+	gap: var(--qs-px);
+	margin-top: 18px;
 }
 .primary {
-    background: var(--foreground);
-    color: var(--background);
+	background: var(--foreground);
+	color: var(--background);
 }
 .avatar-export > button {
-    min-height: max(44px, 16 * var(--qs-px));
-    padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
+	min-height: max(44px, 16 * var(--qs-px));
+	padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
 }
 .primary:is(:hover, :active) {
-    background: var(--background);
-    color: var(--foreground);
-    box-shadow: inset 0 0 0 var(--qs-px) currentColor;
+	background: var(--background);
+	color: var(--foreground);
+	box-shadow: inset 0 0 0 var(--qs-px) currentColor;
 }
 .primary:focus-visible {
-    outline-color: var(--foreground);
+	outline-color: var(--foreground);
 }
 .wallpaper {
-    position: relative;
+	position: relative;
 }
 .screen {
-    height: 100svh;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    grid-template: 100% / 100%;
+	height: 100svh;
+	overflow: hidden;
+	display: grid;
+	place-items: center;
+	grid-template: 100% / 100%;
 }
 .screen img {
-    image-rendering: pixelated;
-    width: calc(192 * round(up, max(100vw / 192, 100svh / 108), 1px));
+	image-rendering: pixelated;
+	width: calc(192 * round(up, max(100vw / 192, 100svh / 108), 1px));
 }
 @media (orientation: portrait) {
-    .screen img {
-        width: calc(108 * round(up, max(100vw / 108, 100svh / 192), 1px));
-    }
+	.screen img {
+		width: calc(108 * round(up, max(100vw / 108, 100svh / 192), 1px));
+	}
 }
 .wallpaper-actions {
-    position: absolute;
-    right: calc(8 * var(--qs-px));
-    bottom: calc(8 * var(--qs-px));
-    left: calc(8 * var(--qs-px));
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: calc(6 * var(--qs-px));
+	position: absolute;
+	right: calc(8 * var(--qs-px));
+	bottom: calc(8 * var(--qs-px));
+	left: calc(8 * var(--qs-px));
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	align-items: center;
+	gap: calc(6 * var(--qs-px));
 }
 .wallpaper-picker {
-    display: flex;
-    gap: calc(4 * var(--qs-px));
-    margin: 0;
-    padding: 0;
-    border: 0;
+	display: flex;
+	gap: calc(4 * var(--qs-px));
+	margin: 0;
+	padding: 0;
+	border: 0;
 }
 .wallpaper-picker button {
-    width: calc(12 * var(--qs-px));
-    min-height: calc(12 * var(--qs-px));
-    font-size: 0;
-    border: var(--qs-px) solid var(--foreground);
+	width: calc(12 * var(--qs-px));
+	min-height: calc(12 * var(--qs-px));
+	font-size: 0;
+	border: var(--qs-px) solid var(--foreground);
 }
 .wallpaper-picker button:where([aria-pressed="true"]) {
-    outline: var(--qs-px) solid var(--foreground);
-    outline-offset: var(--qs-px);
+	outline: var(--qs-px) solid var(--foreground);
+	outline-offset: var(--qs-px);
 }
 .wallpaper-picker button:where(:hover, :focus-visible) {
-    box-shadow: inset 0 0 0 var(--qs-px) currentColor;
+	box-shadow: inset 0 0 0 var(--qs-px) currentColor;
 }
 .wallpaper-actions .primary {
-    padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
+	padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
 }
 
 .palette {
-    text-align: center;
-    padding-bottom: calc(24 * var(--qs-px));
+	text-align: center;
+	padding-bottom: calc(24 * var(--qs-px));
 }
 .swatches {
-    margin: 0;
-    padding: 0;
-    min-width: 0;
-    border: var(--qs-px) solid var(--ink);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin-bottom: calc(20 * var(--qs-px));
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+	border: var(--qs-px) solid var(--ink);
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	margin-bottom: calc(20 * var(--qs-px));
 }
 .swatches button {
-    position: relative;
-    font-family: "quanta-strike-10-mono", monospace;
-    height: calc(18 * var(--qs-px));
+	position: relative;
+	font-family: "quanta-strike-10-mono", monospace;
+	height: calc(18 * var(--qs-px));
 }
 .swatches button:focus-visible {
-    outline-offset: calc(-4 * var(--qs-px));
+	outline-offset: calc(-4 * var(--qs-px));
 }
 .swatches button:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 100%;
-    z-index: 1;
-    width: var(--qs-px);
-    background: inherit;
-    mask: repeating-linear-gradient(
-        currentColor 0 var(--qs-px),
-        transparent var(--qs-px) calc(2 * var(--qs-px))
-    );
-    pointer-events: none;
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 100%;
+	z-index: 1;
+	width: var(--qs-px);
+	background: inherit;
+	mask: repeating-linear-gradient(
+		currentColor 0 var(--qs-px),
+		transparent var(--qs-px) calc(2 * var(--qs-px))
+	);
+	pointer-events: none;
 }
 .swatches button[aria-pressed="true"]::before {
-    content: "";
-    position: absolute;
-    inset: var(--qs-px);
-    border: var(--qs-px) solid currentColor;
-    pointer-events: none;
+	content: "";
+	position: absolute;
+	inset: var(--qs-px);
+	border: var(--qs-px) solid currentColor;
+	pointer-events: none;
 }
 .swatches button:first-child::before {
-    left: 0;
+	left: 0;
 }
 .swatches button:not(:first-child)::before {
-    left: calc(2 * var(--qs-px));
+	left: calc(2 * var(--qs-px));
 }
 @media (max-width: 680px) {
-    .swatches button:not([aria-pressed="true"], :hover, :focus) {
-        font-size: 0;
-    }
+	.swatches button:not([aria-pressed="true"], :hover, :focus) {
+		font-size: 0;
+	}
 }
 #downloads {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    width: min(100% - 32px, calc(320 * var(--qs-px)));
-    margin: 0 auto;
-    gap: calc(3 * var(--qs-px));
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	width: min(100% - 32px, calc(320 * var(--qs-px)));
+	margin: 0 auto;
+	gap: calc(3 * var(--qs-px));
 }
 #shield-options > button {
-    display: flex;
-    width: 100%;
-    min-height: max(44px, 16 * var(--qs-px));
-    gap: calc(3 * var(--qs-px));
+	display: flex;
+	width: 100%;
+	min-height: max(44px, 16 * var(--qs-px));
+	gap: calc(3 * var(--qs-px));
 }
 #downloads button {
-    border: var(--qs-px) solid currentColor;
-    min-height: calc(22 * var(--qs-px));
+	border: var(--qs-px) solid currentColor;
+	min-height: calc(22 * var(--qs-px));
 }
 #downloads button[value="copy"] {
-    grid-column: 1 / -1;
+	grid-column: 1 / -1;
 }
 #downloads button:hover {
-    color: var(--background);
-    background: var(--foreground);
-    border-color: var(--foreground);
+	color: var(--background);
+	background: var(--foreground);
+	border-color: var(--foreground);
 }
 @media (max-width: 680px) {
-    h2 {
-        text-align: left;
-        justify-self: start;
-    }
-    .palette h2,
-    .wallpaper h2 {
-        margin-left: 16px;
-    }
-    #downloads {
-        grid-template-columns: repeat(2, 1fr);
-    }
+	h2 {
+		text-align: left;
+		justify-self: start;
+	}
+	.palette h2,
+	.wallpaper h2 {
+		margin-left: 16px;
+	}
+	#downloads {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 .terminal {
-    align-content: center;
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    grid-template-columns: minmax(0, 1fr);
-    color: var(--highlight);
-    padding: 32px 16px;
-    font: calc(10 * var(--qs-px)) / 1 "quanta-strike-10-mono", monospace;
+	align-content: center;
+	min-height: 100svh;
+	display: grid;
+	place-items: center;
+	grid-template-columns: minmax(0, 1fr);
+	color: var(--highlight);
+	padding: 32px 16px;
+	font:
+		calc(10 * var(--qs-px)) / 1 "quanta-strike-10-mono",
+		monospace;
 }
 .window {
-    width: round(down, min(100%, 80ch + 2em + 2 * var(--qs-px)), var(--qs-px));
-    min-width: 0;
-    background: var(--ink);
-    border: var(--qs-px) solid var(--highlight);
-    box-shadow: calc(3 * var(--qs-px)) calc(3 * var(--qs-px)) var(--shadow);
-    padding: 0 1em 1em;
+	width: round(down, min(100%, 80ch + 2em + 2 * var(--qs-px)), var(--qs-px));
+	min-width: 0;
+	background: var(--ink);
+	border: var(--qs-px) solid var(--highlight);
+	box-shadow: calc(3 * var(--qs-px)) calc(3 * var(--qs-px)) var(--shadow);
+	padding: 0 1em 1em;
 }
 .titlebar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    background: var(--highlight);
-    color: var(--ink);
-    margin: 0 -1em 1em;
-    padding: 0.5em;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	background: var(--highlight);
+	color: var(--ink);
+	margin: 0 -1em 1em;
+	padding: 0.5em;
 }
 .lights {
-    display: flex;
-    gap: calc(3 * var(--qs-px));
+	display: flex;
+	gap: calc(3 * var(--qs-px));
 }
 .lights i {
-    width: calc(6 * var(--qs-px));
-    aspect-ratio: 1;
-    background: var(--ink);
+	width: calc(6 * var(--qs-px));
+	aspect-ratio: 1;
+	background: var(--ink);
 }
 .lights i:where(:first-child) {
-    background: var(--shadow);
+	background: var(--shadow);
 }
 .lights i:where(:nth-child(2)) {
-    background: var(--accent);
+	background: var(--accent);
 }
 .prompt code {
-    font: inherit;
+	font: inherit;
 }
 .terminal canvas {
-    width: round(down, min(100%, 64svh, 512px), 32px);
+	width: round(down, min(100%, 64svh, 512px), 32px);
 }
 .prompt {
-    display: flex;
-    gap: 1ch;
-    flex-wrap: wrap;
-    align-items: center;
+	display: flex;
+	gap: 1ch;
+	flex-wrap: wrap;
+	align-items: center;
 }
 .prompt > :first-child {
-    overflow-wrap: anywhere;
-    color: var(--accent);
+	overflow-wrap: anywhere;
+	color: var(--accent);
 }
 #name {
-    margin-bottom: 1em;
-    overflow-wrap: anywhere;
+	margin-bottom: 1em;
+	overflow-wrap: anywhere;
 }
 #copy {
-    justify-content: flex-start;
+	justify-content: flex-start;
 }
 #command {
-    min-width: 13ch;
-    text-align: left;
+	min-width: 13ch;
+	text-align: left;
 }
 #copy:is(:hover, :focus-visible) #command {
-    text-decoration: underline;
+	text-decoration: underline;
 }
 #command::after {
-    content: "";
-    display: inline-block;
-    width: 1ch;
-    height: 1em;
-    vertical-align: bottom;
-    background: currentColor;
+	content: "";
+	display: inline-block;
+	width: 1ch;
+	height: 1em;
+	vertical-align: bottom;
+	background: currentColor;
 }
 @media (prefers-reduced-motion: no-preference) {
-    #command::after {
-        animation: blink 1.2s steps(1) infinite;
-    }
-    @keyframes blink {
-        50% {
-            visibility: hidden;
-        }
-    }
+	#command::after {
+		animation: blink 1.2s steps(1) infinite;
+	}
+	@keyframes blink {
+		50% {
+			visibility: hidden;
+		}
+	}
 }
 @media (max-width: 863px) {
-    :root {
-        --qs-zoom: 2;
-        --cell: round(
-            down,
-            min((100vw - 32px) / 32, max(8px, (100svh - 330px) / 32)),
-            var(--qs-px)
-        );
-    }
-    header {
-        margin-bottom: calc(14 * var(--qs-px));
-    }
-    #seed {
-        font:
-            calc(16 * var(--qs-px)) / 1 "quanta-strike-16",
-            monospace;
-    }
+	:root {
+		--qs-zoom: 2;
+		--cell: round(
+			down,
+			min((100vw - 32px) / 32, max(8px, (100svh - 330px) / 32)),
+			var(--qs-px)
+		);
+	}
+	header {
+		margin-bottom: calc(14 * var(--qs-px));
+	}
+	#seed {
+		font:
+			calc(16 * var(--qs-px)) / 1 "quanta-strike-16",
+			monospace;
+	}
 
-    .generator {
-        width: min(100% - 32px, 816px);
-    }
+	.generator {
+		width: min(100% - 32px, 816px);
+	}
 }
 @media (max-width: 431px) {
-    .terminal {
-        padding: 8px;
-    }
-    .terminal h2 {
-        margin-left: 8px;
-    }
-    .avatar-export > button {
-        padding: 4px 8px;
-    }
+	.terminal {
+		padding: 8px;
+	}
+	.terminal h2 {
+		margin-left: 8px;
+	}
+	.avatar-export > button {
+		padding: 4px 8px;
+	}
 }
 input::placeholder {
-    color: inherit;
-    opacity: 1;
+	color: inherit;
+	opacity: 1;
 }
 
 #export-toggle {
-    width: max(44px, 16 * var(--qs-px));
-    padding: 0;
+	width: max(44px, 16 * var(--qs-px));
+	padding: 0;
 }
 #export-toggle::after {
-    content: "";
-    width: calc(5 * var(--qs-px));
-    height: calc(3 * var(--qs-px));
-    background: currentColor;
-    clip-path: polygon(0 0, 100% 0, 100% 33%, 80% 33%, 80% 67%, 60% 67%, 60% 100%, 40% 100%, 40% 67%, 20% 67%, 20% 33%, 0 33%);
+	content: "";
+	width: calc(5 * var(--qs-px));
+	height: calc(3 * var(--qs-px));
+	background: currentColor;
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		100% 33%,
+		80% 33%,
+		80% 67%,
+		60% 67%,
+		60% 100%,
+		40% 100%,
+		40% 67%,
+		20% 67%,
+		20% 33%,
+		0 33%
+	);
 }
 #export-toggle[aria-expanded="true"]::after {
-    transform: rotate(180deg);
+	transform: rotate(180deg);
 }
 #shield-options {
-    position: absolute;
-    inset: auto 0 calc(100% + 2 * var(--qs-px));
-    background: var(--background);
-    border: var(--qs-px) solid var(--foreground);
+	position: absolute;
+	inset: auto 0 calc(100% + 2 * var(--qs-px));
+	background: var(--background);
+	border: var(--qs-px) solid var(--foreground);
 }
 #shield-options button::before {
-    content: "✓";
-    visibility: hidden;
+	content: "✓";
+	visibility: hidden;
 }
 #shield-options button[aria-pressed="true"]::before {
-    visibility: visible;
+	visibility: visible;
 }
 #shield-options button:is(:hover, :focus-visible) {
-    background: var(--foreground);
-    color: var(--background);
-    outline-offset: calc(-2 * var(--qs-px));
+	background: var(--foreground);
+	color: var(--background);
+	outline-offset: calc(-2 * var(--qs-px));
 }
