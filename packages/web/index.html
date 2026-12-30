@@ -67,32 +67,25 @@
                             <canvas id="avatar" aria-label="shield"></canvas>
                         </button>
                     </div>
-                    <div class="actions">
-                        <div class="pickers">
-                            <button type="button" title="ink"></button
-                            ><button type="button" title="shadow"></button
-                            ><button type="button" title="accent"></button>
-                        </div>
-                        <div class="avatar-export">
-                            <label
-                                ><input
-                                    id="transparent"
-                                    type="checkbox"
-                                />transparent</label
-                            ><button type="button" class="primary" id="save">
-                                download shield
-                            </button>
-                        </div>
+                    <div class="avatar-export">
+                        <label
+                            ><input
+                                id="transparent"
+                                type="checkbox"
+                            />transparent</label
+                        ><button type="button" class="primary" id="save">
+                            download shield
+                        </button>
                     </div>
                 </div>
             </section>
             <section class="palette" aria-labelledby="palette-title">
-                <div class="swatches">
+                <fieldset class="swatches" aria-label="background color">
                     <button type="button"></button
                     ><button type="button"></button
                     ><button type="button"></button
                     ><button type="button"></button>
-                </div>
+                </fieldset>
                 <h2 id="palette-title">download palette</h2>
                 <div id="downloads" data-qs-snap>
                     <button type="button" value="1">png 1×</button>
@@ -103,9 +96,11 @@
                     <button type="button" value="txt">paint.net txt</button>
                     <button type="button" value="gpl">gimp gpl</button>
                     <button type="button" value="hex">hex</button>
+                    <button type="button" value="copy">copy palette</button>
                 </div>
             </section>
-            <section class="wallpaper">
+            <section class="wallpaper" aria-labelledby="wallpaper-title">
+                <h2 id="wallpaper-title">wallpaper</h2>
                 <div class="screen">
                     <img alt="Shield wallpaper" />
                 </div>
@@ -113,7 +108,8 @@
                     download wallpaper
                 </button>
             </section>
-            <section class="terminal" aria-label="Terminal">
+            <section class="terminal" aria-labelledby="terminal-title">
+                <h2 id="terminal-title">add to your terminal</h2>
                 <div class="window" data-qs-snap>
                     <div class="titlebar">
                         <div class="lights" aria-hidden="true">

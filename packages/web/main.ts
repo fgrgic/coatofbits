@@ -14,7 +14,6 @@ const undo = get<HTMLButtonElement>("#undo");
 const previousSeeds: string[] = [];
 const avatar = get<HTMLCanvasElement>("#avatar");
 const mini = get<HTMLCanvasElement>("#mini");
-const pickers = document.querySelectorAll<HTMLButtonElement>(".pickers button");
 const swatches =
 	document.querySelectorAll<HTMLButtonElement>(".swatches button");
 const titles =
@@ -41,19 +40,16 @@ seed.value =
 let icon = crest(seed.value);
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const transparent = get<HTMLInputElement>("#transparent");
-const backgrounds = ["ink", "shadow", "accent"] as const;
-let selected: (typeof backgrounds)[number] | undefined;
+let selected: (typeof roles)[number] | undefined;
 systemDark.onchange = updateBackground;
 const root = document.documentElement;
 qsSnap();
-async function copy(button: HTMLElement, value: string, label?: HTMLElement) {
+async function copy(label: HTMLElement, value: string, caption: string) {
 	try {
 		await navigator.clipboard.writeText(value);
-		if (label) label.textContent = "copied";
-		else button.dataset.copied = "true";
+		label.textContent = "copied";
 		setTimeout(() => {
-			if (label) label.textContent = "copy command";
-			else delete button.dataset.copied;
+			label.textContent = caption;
 		}, 1000);
 	} catch {
 		window.prompt("copy", value);
@@ -67,11 +63,12 @@ function updateBackground() {
 	root.style.setProperty("--background", icon.palette[active]);
 	root.style.setProperty(
 		"--foreground",
-		active === "accent" ? icon.palette.ink : icon.palette.highlight,
+		active === "accent" || active === "highlight"
+			? icon.palette.ink
+			: icon.palette.highlight,
 	);
-	pickers.forEach((button, i) => {
-		button.style.backgroundColor = icon.palette[backgrounds[i]];
-		button.setAttribute("aria-pressed", String(backgrounds[i] === active));
+	swatches.forEach((button, i) => {
+		button.setAttribute("aria-pressed", String(roles[i] === active));
 	});
 	if (wallVisible) updateWallpaper();
 }
@@ -88,11 +85,13 @@ portrait.onchange = () => {
 function updateWallpaper() {
 	const role = currentBackground();
 	const { palette, pixels } = icon;
-	const colors =
-		role === "shadow"
+	const light = role === "accent" || role === "highlight";
+	const colors = light
+		? { ...palette, accent: palette[role] }
+		: role === "shadow"
 			? { ...palette, ink: palette.shadow, shadow: palette.ink }
 			: palette;
-	const square = background(colors, pixels, role === "accent");
+	const square = background(colors, pixels, light);
 	const [width, height] = portrait.matches ? [108, 192] : [192, 108];
 	const crop = [];
 	for (let y = 0; y < height; y++) {
@@ -111,11 +110,12 @@ get(".wallpaper button").onclick = () => {
 };
 const promptButton = get("#copy");
 promptButton.onclick = () =>
-	copy(promptButton, motd(icon, seed.value), get("#command"));
+	copy(get("#command"), motd(icon, seed.value), "copy command");
 for (const option of get("#downloads").querySelectorAll("button")) {
 	option.onclick = () => {
 		const colors = roles.map((role) => icon.palette[role]);
 		const ext = option.value;
+		if (ext === "copy") return copy(option, colors.join("\n"), "copy palette");
 		if (Number(ext)) png("palette", colors, 4, Number(ext));
 		else download(`palette.${ext}`, paletteFile(colors, ext));
 	};
@@ -139,11 +139,8 @@ function render() {
 		b.style.background = colors[i];
 		b.style.color = i < 2 ? colors[3] : colors[0];
 		b.textContent = colors[i];
-		b.setAttribute("aria-label", `copy ${colors[i]}`);
-		b.onclick = () => {
-			b.focus({ preventScroll: true });
-			return copy(b, colors[i]);
-		};
+		b.title = `Set ${roles[i]} background`;
+		b.setAttribute("aria-label", `${b.title} ${colors[i]}`);
 	});
 	draw(mini, icon.pixels, 32);
 	get("#name").textContent = seed.value;
@@ -168,10 +165,10 @@ undo.onclick = (event) => {
 	undo.disabled = previousSeeds.length === 0;
 	render();
 };
-pickers.forEach((button, i) => {
+swatches.forEach((button, i) => {
 	button.onclick = (event) => {
 		if (event.detail > 0) button.blur();
-		selected = backgrounds[i];
+		selected = roles[i];
 		updateBackground();
 	};
 });
