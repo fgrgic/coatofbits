@@ -49,8 +49,10 @@ function pick(words: string[]) {
 function random() {
 	return `${pick(titles)}-${pick(Math.random() < 0.5 ? foods : animals)}`;
 }
-seed.value =
-	new URLSearchParams(location.search).get("seed")?.slice(0, 128) ?? random();
+const sharedSeed = new URLSearchParams(location.search).get("seed");
+seed.value = sharedSeed?.slice(0, 128) ?? random();
+// Set here so it never shows while the page loads.
+seed.placeholder = "type a name";
 let icon = crest(seed.value);
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 let selected: (typeof roles)[number] | undefined;
@@ -187,6 +189,29 @@ undo.onclick = (event) => {
 	render();
 };
 seed.oninput = render;
+function typeSeed() {
+	const name = seed.value;
+	const typing = new AbortController();
+	let length = 0;
+	let timer: ReturnType<typeof setTimeout>;
+	function type() {
+		seed.value = name.slice(0, ++length);
+		if (length < name.length) timer = setTimeout(type, 60);
+		else typing.abort();
+	}
+	// Any interaction needs the full seed in place before its handler runs.
+	function finish() {
+		clearTimeout(timer);
+		seed.value = name;
+		typing.abort();
+	}
+	for (const event of ["pointerdown", "keydown", "focusin", "click"])
+		window.addEventListener(event, finish, {
+			capture: true,
+			signal: typing.signal,
+		});
+	type();
+}
 const exportToggle = get("#export-toggle");
 const shieldOptions = get("#shield-options");
 const choices = shieldOptions.querySelectorAll("button");
@@ -244,5 +269,10 @@ document.onkeydown = (e) => {
 	}
 };
 render();
+if (
+	sharedSeed === null &&
+	!matchMedia("(prefers-reduced-motion: reduce)").matches
+)
+	typeSeed();
 get('nav a[href^="https://github.com/"]').onclick = () => track("github");
 track();
