@@ -35,11 +35,6 @@
                             >
                         </div>
                     </header>
-                    <div class="stage">
-                        <div class="art" data-qs-snap>
-                            <canvas id="avatar" aria-label="shield"></canvas>
-                        </div>
-                    </div>
                     <div class="bar">
                         <input
                             data-qs-snap
@@ -85,6 +80,16 @@
                         </select>
                     </div>
 
+                    <div class="stage">
+                        <button
+                            type="button"
+                            class="art"
+                            data-qs-snap
+                            aria-label="Generate random shield"
+                        >
+                            <canvas id="avatar" aria-label="shield"></canvas>
+                        </button>
+                    </div>
                     <div class="actions">
                         <div class="pickers">
                             <button type="button" title="ink"></button
@@ -98,32 +103,21 @@
                                     type="checkbox"
                                 />transparent</label
                             ><button type="button" class="primary" id="save">
-                                download avatar
+                                download
                             </button>
                         </div>
                     </div>
                 </div>
             </section>
+            <section class="wallpaper">
+                <div class="screen">
+                    <img alt="Shield wallpaper" />
+                </div>
+                <button type="button" class="primary">
+                    download wallpaper
+                </button>
+            </section>
             <div class="gridbox" data-qs-snap hidden>
-                <section class="wallpaper">
-                    <div class="row">
-                        <h2>wallpaper</h2>
-                        <label
-                            ><input id="caption" type="checkbox" />seed</label
-                        >
-                    </div>
-                    <div class="walls">
-                        <button type="button" title="download ink wallpaper">
-                            <canvas data-qs-snap></canvas></button
-                        ><button
-                            type="button"
-                            title="download accent wallpaper"
-                        >
-                            <canvas data-qs-snap></canvas>
-                        </button>
-                    </div>
-                </section>
-
                 <section class="bottom">
                     <div class="row">
                         <h2>motd</h2>

@@ -32,6 +32,10 @@ select {
     background: none;
     padding: 0;
 }
+#dice,
+.art {
+    touch-action: manipulation;
+}
 #seed {
     font:
         calc(20 * var(--qs-px)) / 1 "quanta-strike-20",
@@ -72,7 +76,6 @@ header,
 .bar,
 .actions,
 .swatches,
-.walls,
 .pickers {
     display: flex;
     align-items: center;
@@ -126,6 +129,7 @@ select {
     padding-bottom: calc(2 * var(--qs-px));
     gap: calc(2 * var(--qs-px));
 }
+#seed,
 .bar button,
 #format {
     padding-inline: calc(4 * var(--qs-px));
@@ -208,18 +212,29 @@ label:where(:has(input:enabled)):where(:hover, :active) {
 .primary:focus-visible {
     outline-color: var(--foreground);
 }
-.walls {
-    gap: 18px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 18px;
+.wallpaper {
+    text-align: center;
 }
-.walls canvas {
-    width: 400px;
-    height: 400px;
+.screen {
+    height: 100svh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    grid-template: 100% / 100%;
 }
-.walls button:where(:hover, :active) {
-    outline: var(--qs-px) solid currentColor;
+.screen img {
+    image-rendering: pixelated;
+    width: calc(192 * round(up, max(100vw / 192, 100svh / 108), 1px));
+}
+@media (orientation: portrait) {
+    .screen img {
+        width: calc(108 * round(up, max(100vw / 108, 100svh / 192), 1px));
+    }
+}
+.wallpaper button {
+    display: inline-block;
+    margin: 24px auto;
+    padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
 }
 
 label {
@@ -346,9 +361,6 @@ input[type="checkbox"]:disabled {
         grid-template-columns: 100%;
         max-width: 818px;
     }
-    .wallpaper {
-        grid-column: 1 / -1;
-    }
 }
 @media (max-width: 863px) {
     :root {
@@ -378,10 +390,6 @@ input[type="checkbox"]:disabled {
     }
 }
 @media (max-width: 431px) {
-    .walls canvas {
-        width: 200px;
-        height: 200px;
-    }
     .terminal {
         padding: 8px;
     }
