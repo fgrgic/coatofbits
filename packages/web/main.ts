@@ -12,10 +12,6 @@ function get<T extends HTMLElement = HTMLElement>(selector: string) {
 const seed = get<HTMLInputElement>("#seed");
 const undo = get<HTMLButtonElement>("#undo");
 const previousSeeds: string[] = [];
-const format = get<HTMLButtonElement>("#format");
-const formats = get(".formats");
-const downloads = get("#downloads");
-const options = Array.from(downloads.querySelectorAll("button"));
 const avatar = get<HTMLCanvasElement>("#avatar");
 const mini = get<HTMLCanvasElement>("#mini");
 const pickers = document.querySelectorAll<HTMLButtonElement>(".pickers button");
@@ -116,47 +112,14 @@ get(".wallpaper button").onclick = () => {
 const promptButton = get("#copy");
 promptButton.onclick = () =>
 	copy(promptButton, motd(icon, seed.value), get("#command"));
-function showFormats(open: boolean) {
-	downloads.hidden = !open;
-	format.setAttribute("aria-expanded", String(open));
-}
-format.onclick = () => showFormats(downloads.hidden);
-for (const option of options) {
+for (const option of get("#downloads").querySelectorAll("button")) {
 	option.onclick = () => {
-		showFormats(false);
-		format.focus();
 		const colors = roles.map((role) => icon.palette[role]);
 		const ext = option.value;
 		if (Number(ext)) png("palette", colors, 4, Number(ext));
 		else download(`palette.${ext}`, paletteFile(colors, ext));
 	};
 }
-formats.onkeydown = (event) => {
-	if (event.key === "Escape" && !downloads.hidden) {
-		event.stopPropagation();
-		showFormats(false);
-		format.focus();
-		return;
-	}
-	if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-	event.preventDefault();
-	showFormats(true);
-	const down = event.key === "ArrowDown";
-	if (!(event.target instanceof HTMLButtonElement)) return;
-	const index = options.indexOf(event.target);
-	const next = index < 0 ? (down ? 0 : -1) : index + (down ? 1 : -1);
-	options[(next + options.length) % options.length].focus();
-};
-function dismissFormats(event: Event) {
-	if (
-		!downloads.hidden &&
-		event.target instanceof Node &&
-		!formats.contains(event.target)
-	)
-		showFormats(false);
-}
-document.addEventListener("pointerdown", dismissFormats);
-document.addEventListener("focusin", dismissFormats);
 function render() {
 	const url = new URL(location.href);
 	if (
