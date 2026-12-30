@@ -115,13 +115,12 @@
                 </div>
             </section>
             <section class="terminal" aria-labelledby="terminal-title">
-                <h2 id="terminal-title">terminal</h2>
                 <div class="window" data-qs-snap>
                     <div class="titlebar">
                         <div class="lights" aria-hidden="true">
                             <i></i><i></i><i></i>
                         </div>
-                        New session
+                        <h2 id="terminal-title">Terminal</h2>
                     </div>
                     <canvas id="mini" aria-label="Terminal shield"></canvas>
                     <div id="name"></div>
@@ -136,7 +135,7 @@
                     <button class="primary" type="button" id="download-motd">
                         download ANSI art
                     </button>
-                    <p>Save to your home folder and paste this line at the top of ~/.zshrc or ~/.bashrc.</p>
+                    <p>to show your shield whenever you open a terminal, save the file in your home folder and paste this line at the top of ~/.zshrc or ~/.bashrc.</p>
                     <div class="motd-line">
                         <code id="motd">[ -t 1 ] &amp;&amp; cat ~/coatofbits.ans</code>
                         <button type="button" id="copy-motd" aria-live="polite">

@@ -361,6 +361,11 @@ canvas {
 	margin: 0 -1em 1em;
 	padding: 0.5em;
 }
+#terminal-title {
+	margin: 0;
+	font: inherit;
+	color: inherit;
+}
 .lights {
 	display: flex;
 	gap: calc(3 * var(--qs-px));
@@ -475,9 +480,6 @@ canvas {
 @media (max-width: 431px) {
 	.terminal {
 		padding: 8px;
-	}
-	.terminal h2 {
-		margin-left: 8px;
 	}
 	.avatar-export > button {
 		padding: 4px 8px;
