@@ -3,19 +3,15 @@ import { crest } from "../coatofbits/src";
 import { avatarPng, motd, paletteFile, roles } from "./export";
 
 const icon = crest("avalon");
-test("MOTD command prints the downloaded bytes", () => {
-	for (const shield of [true, false]) {
-		for (const subtitle of ["", "home'lab %s"]) {
-			const { raw, command } = motd(icon, "a'b\n\\%s", shield, subtitle);
-			const result = Bun.spawnSync([
-				"/bin/sh",
-				"-c",
-				command.split(" | sudo")[0],
-			]);
-			expect(result.stdout.toString()).toBe(raw);
-			expect(raw.includes("\n")).toBe(true);
-			expect(raw.startsWith(icon.terminal()[0])).toBe(shield);
-		}
+test("MOTD prints only the shield and seed", () => {
+	for (const [seed, expected] of [
+		["tsar-pie", "tsar-pie"],
+		["a'b\n\\%s", "a'b\\%s"],
+	]) {
+		const result = Bun.spawnSync(["/bin/sh", "-c", motd(icon, seed)]);
+		expect(result.stdout.toString()).toBe(
+			`${icon.terminal().join("\n")}\n${expected}\n\n`,
+		);
 	}
 });
 test("palette formats preserve four roles", () => {

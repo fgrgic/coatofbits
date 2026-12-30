@@ -5,39 +5,13 @@ export const roles = ["ink", "shadow", "accent", "highlight"] as const;
 const rgb = (hex: string) =>
 	[1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
 
-export function motd(
-	icon: ReturnType<typeof crest>,
-	name: string,
-	shield: boolean,
-	subtitle: string,
-) {
-	const clean = (s: string) =>
-		Array.from(s)
-			.filter((c) => c.charCodeAt(0) >= 32 && c.charCodeAt(0) !== 127)
-			.join("");
-	const quote = (s: string) => `'${s.replaceAll("'", "'\\''")}'`;
-	const strip = `${roles
-		.map((role) => `\x1b[48;2;${rgb(icon.palette[role]).join(";")}m  `)
-		.join("")}\x1b[0m`;
-	const prefix = `${(shield ? `${icon.terminal().join("\n")}\n` : "") + strip} `;
-	const sub = clean(subtitle);
-	const separator = sub ? "\x1b[2m · " : "";
-	const reset = sub ? "\x1b[0m" : "";
-	const args = [clean(name), ...(sub ? [sub] : [])];
-	const format = (
-		prefix +
-		"%s" +
-		separator +
-		(sub ? "%s" : "") +
-		reset +
-		"\n\n"
-	)
-		.replaceAll("\x1b", "\\033")
-		.replaceAll("\n", "\\n");
-	return {
-		raw: `${prefix + args[0] + separator + sub + reset}\n\n`,
-		command: `printf '${format}' ${args.map(quote).join(" ")} | sudo tee /etc/motd >/dev/null`,
-	};
+export function motd(icon: ReturnType<typeof crest>, name: string) {
+	const seed = Array.from(name)
+		.filter((c) => c.charCodeAt(0) >= 32 && c.charCodeAt(0) !== 127)
+		.join("")
+		.replaceAll("'", "'\\''");
+	const shield = icon.terminal().join("\\n").replaceAll("\x1b", "\\033");
+	return `printf '${shield}\\n%s\\n\\n' '${seed}'`;
 }
 
 function ase(colors: string[]) {

@@ -1,5 +1,6 @@
 import { qsSnap } from "quanta-strike/snap.js";
 import { crest } from "../coatofbits/src";
+import { background } from "../coatofbits/src/art";
 import { avatarPng, motd, paletteFile, roles } from "./export";
 import { download, draw, png } from "./image";
 
@@ -11,32 +12,34 @@ function get<T extends HTMLElement = HTMLElement>(selector: string) {
 const seed = get<HTMLInputElement>("#seed");
 const undo = get<HTMLButtonElement>("#undo");
 const previousSeeds: string[] = [];
-const caption = get<HTMLInputElement>("#caption");
-const variant = get<HTMLSelectElement>("#variant");
-const format = get<HTMLSelectElement>("#format");
-const subtitle = get<HTMLInputElement>(".subtitle");
+const format = get<HTMLButtonElement>("#format");
+const formats = get(".formats");
+const downloads = get("#downloads");
+const options = Array.from(downloads.querySelectorAll("button"));
 const avatar = get<HTMLCanvasElement>("#avatar");
-const previews = get(".gridbox");
 const mini = get<HTMLCanvasElement>("#mini");
 const pickers = document.querySelectorAll<HTMLButtonElement>(".pickers button");
-const walls = document.querySelectorAll<HTMLButtonElement>(".walls button");
-const strip = document.querySelectorAll<HTMLElement>(".strip i");
 const swatches =
 	document.querySelectorAll<HTMLButtonElement>(".swatches button");
-const random = () => {
-	const pick = (words: string) => {
-		const list = words.split(" ");
-		return list[Math.floor(Math.random() * list.length)];
-	};
-	return (
-		pick(
-			"ash oak raven mist wolf fox flint storm rose moon iron silver gold dawn ice ember",
-		) +
-		pick(
-			"wood gate keep vale hill watch hollow ridge stone fall crest ford haven helm",
-		)
+const titles =
+	"lord lady prince princess duke duchess king queen earl baron count countess sir dame knight squire mage jester wizard witch bard rogue ranger druid monk cleric paladin scout herald page regent tsar".split(
+		" ",
 	);
-};
+const foods =
+	"apple peach pear plum mango kiwi grape melon fig lime lemon berry cherry olive pickle carrot onion bean potato corn taco pizza toast bagel muffin waffle cookie donut cake pie cheese noodle".split(
+		" ",
+	);
+const animals =
+	"fox wolf bear hare otter badger moose deer cat dog mouse rat panda koala tiger lion raven owl duck goose hawk swan frog toad newt snake shark whale squid crab moth bee".split(
+		" ",
+	);
+
+function pick(words: string[]) {
+	return words[Math.floor(Math.random() * words.length)];
+}
+function random() {
+	return `${pick(titles)}-${pick(Math.random() < 0.5 ? foods : animals)}`;
+}
 seed.value =
 	new URLSearchParams(location.search).get("seed")?.slice(0, 128) ?? random();
 let icon = crest(seed.value);
@@ -47,12 +50,14 @@ let selected: (typeof backgrounds)[number] | undefined;
 systemDark.onchange = updateBackground;
 const root = document.documentElement;
 qsSnap();
-async function copy(button: HTMLElement, value: string) {
+async function copy(button: HTMLElement, value: string, label?: HTMLElement) {
 	try {
 		await navigator.clipboard.writeText(value);
-		button.dataset.copied = "true";
+		if (label) label.textContent = "copied";
+		else button.dataset.copied = "true";
 		setTimeout(() => {
-			delete button.dataset.copied;
+			if (label) label.textContent = "copy command";
+			else delete button.dataset.copied;
 		}, 1000);
 	} catch {
 		window.prompt("copy", value);
@@ -72,39 +77,95 @@ function updateBackground() {
 		button.style.backgroundColor = icon.palette[backgrounds[i]];
 		button.setAttribute("aria-pressed", String(backgrounds[i] === active));
 	});
+	if (wallVisible) updateWallpaper();
 }
-function updateWalls() {
-	const allowed = /^[a-z0-9-]+$/.test(seed.value);
-	caption.disabled = !allowed;
-	caption.title = allowed ? "" : "a-z, 0-9, -";
-	walls.forEach((button, i) => {
-		const background = i ? "accent" : "ink";
-		const name = caption.checked && allowed ? seed.value : undefined;
-		const wallpaper = icon.wallpaper({ background, name });
-
-		draw(
-			get<HTMLCanvasElement>(
-				i
-					? ".walls button:last-child canvas"
-					: ".walls button:first-child canvas",
-			),
-			wallpaper.pixels,
-			200,
-		);
-		button.onclick = async () =>
-			download(`wallpaper-${background}.png`, await wallpaper.png(10));
-	});
+const portrait = matchMedia("(orientation: portrait)");
+const wallpaper = get<HTMLImageElement>(".screen img");
+let wallVisible = false;
+new IntersectionObserver(([entry]) => {
+	wallVisible = entry.isIntersecting;
+	if (wallVisible) updateWallpaper();
+}).observe(get(".screen"));
+portrait.onchange = () => {
+	if (wallVisible) updateWallpaper();
+};
+function updateWallpaper() {
+	const role = currentBackground();
+	const { palette, pixels } = icon;
+	const colors =
+		role === "shadow"
+			? { ...palette, ink: palette.shadow, shadow: palette.ink }
+			: palette;
+	const square = background(colors, pixels, role === "accent");
+	const [width, height] = portrait.matches ? [108, 192] : [192, 108];
+	const crop = [];
+	for (let y = 0; y < height; y++) {
+		const start = (y + (200 - height) / 2) * 200 + (200 - width) / 2;
+		crop.push(...square.slice(start, start + width));
+	}
+	const canvas = document.createElement("canvas");
+	draw(canvas, crop, width, 20);
+	wallpaper.src = canvas.toDataURL();
 }
-function updateTerminal() {
-	mini.hidden = variant.selectedIndex !== 0;
-	get("#name").textContent = seed.value;
-	get("#detail").textContent = subtitle.value ? ` · ${subtitle.value}` : "";
-	const result = motd(icon, seed.value, !mini.hidden, subtitle.value);
-	get("#copy").onclick = (e) =>
-		copy(e.currentTarget as HTMLElement, result.command);
-	get("#motd").onclick = () => download("motd", result.raw);
+get(".wallpaper button").onclick = () => {
+	const link = document.createElement("a");
+	link.href = wallpaper.src;
+	link.download = "wallpaper.png";
+	link.click();
+};
+const promptButton = get("#copy");
+promptButton.onclick = () =>
+	copy(promptButton, motd(icon, seed.value), get("#command"));
+function showFormats(open: boolean) {
+	downloads.hidden = !open;
+	format.setAttribute("aria-expanded", String(open));
 }
+format.onclick = () => showFormats(downloads.hidden);
+for (const option of options) {
+	option.onclick = () => {
+		showFormats(false);
+		format.focus();
+		const colors = roles.map((role) => icon.palette[role]);
+		const ext = option.value;
+		if (Number(ext)) png("palette", colors, 4, Number(ext));
+		else download(`palette.${ext}`, paletteFile(colors, ext));
+	};
+}
+formats.onkeydown = (event) => {
+	if (event.key === "Escape" && !downloads.hidden) {
+		event.stopPropagation();
+		showFormats(false);
+		format.focus();
+		return;
+	}
+	if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+	event.preventDefault();
+	showFormats(true);
+	const down = event.key === "ArrowDown";
+	if (!(event.target instanceof HTMLButtonElement)) return;
+	const index = options.indexOf(event.target);
+	const next = index < 0 ? (down ? 0 : -1) : index + (down ? 1 : -1);
+	options[(next + options.length) % options.length].focus();
+};
+function dismissFormats(event: Event) {
+	if (
+		!downloads.hidden &&
+		event.target instanceof Node &&
+		!formats.contains(event.target)
+	)
+		showFormats(false);
+}
+document.addEventListener("pointerdown", dismissFormats);
+document.addEventListener("focusin", dismissFormats);
 function render() {
+	const url = new URL(location.href);
+	if (
+		url.searchParams.has("seed") &&
+		url.searchParams.get("seed") !== seed.value
+	) {
+		url.searchParams.delete("seed");
+		history.replaceState(history.state, "", url);
+	}
 	icon = crest(seed.value);
 	const colors = roles.map((role) => icon.palette[role]);
 	for (const role of roles)
@@ -121,21 +182,11 @@ function render() {
 			return copy(b, colors[i]);
 		};
 	});
-	format.onchange = () => {
-		const ext = format.value;
-		if (!ext) return;
-		if (Number(ext)) png("palette", colors, 4, Number(ext));
-		else download(`palette.${ext}`, paletteFile(colors, ext));
-		format.selectedIndex = 0;
-	};
-	if (!previews.hidden) {
-		draw(mini, icon.pixels, 32);
-		strip.forEach((block, i) => {
-			block.style.background = colors[i];
-		});
-		updateWalls();
-		updateTerminal();
-	}
+	draw(mini, icon.pixels, 32);
+	get("#name").textContent = seed.value;
+	document.querySelectorAll(".prompt .user").forEach((user) => {
+		user.textContent = seed.value || "guest";
+	});
 }
 function roll() {
 	let next = random();
@@ -162,8 +213,6 @@ pickers.forEach((button, i) => {
 	};
 });
 seed.oninput = render;
-caption.onchange = updateWalls;
-variant.onchange = subtitle.oninput = updateTerminal;
 get("#save").onclick = async () =>
 	download(
 		"avatar.png",
@@ -173,14 +222,11 @@ get("#save").onclick = async () =>
 		),
 	);
 get("#dice").onclick = roll;
+get(".art").onclick = roll;
 document.onkeydown = (e) => {
 	if (e.altKey || e.ctrlKey || e.metaKey) return;
 	if (e.key === "Escape" && e.target instanceof HTMLElement) e.target.blur();
-	if (
-		e.target instanceof HTMLInputElement ||
-		e.target instanceof HTMLSelectElement
-	)
-		return;
+	if (e.target instanceof HTMLInputElement) return;
 	if (e.key === "/") {
 		e.preventDefault();
 		seed.select();
