@@ -1,5 +1,6 @@
 {
 	"name": "coatofbits",
+	"main": "packages/web/worker.ts",
 	"compatibility_date": "2026-07-29",
 	"previews": {},
 	"build": {

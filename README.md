@@ -38,6 +38,17 @@ const desktop = await shield.wallpaper({ name: "Princess Donut" }).png(10);
 console.log(shield.terminal().join("\n"));
 ```
 
+## Image URLs
+
+Use a crest or badge without installing anything.
+
+```md
+![crest](https://coatofbits.com/v1/crest/princess-donut.png?scale=4)
+![badge](https://coatofbits.com/v1/badge/my-repo-v0.1.svg?emblem=ghost&label=my-repo)
+```
+
+The seed is the file name. Crests come as `.png` or `.svg`, badges as `.svg`. Add `color`, `emblem`, `shield`, `ornament`, `pattern` or `inverted` to fix a part. Write colors without `#`. Crests also take `scale` from 1 to 16, and badges take `label`.
+
 ## More control
 
 - Import `parts` to see valid names for `ornament`, `shield`, `emblem` and `pattern`. Set `inverted: true` to flip the pattern colors.
