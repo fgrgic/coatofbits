@@ -1,15 +1,15 @@
 import { qsSnap } from "quanta-strike/snap.js";
 import { crest } from "../coatofbits/src";
 import { background } from "../coatofbits/src/art";
+import data from "../coatofbits/src/art.json";
 import { track } from "./analytics";
+import { badge } from "./badge";
+import { copy, get } from "./dom";
 import { avatarPng, motd, motdFile, paletteFile, roles } from "./export";
+import { renderFigure } from "./figure";
 import { download, draw, png } from "./image";
+import { randomSeed } from "./random-seed";
 
-function get<T extends HTMLElement = HTMLElement>(selector: string) {
-	const element = document.querySelector<T>(selector);
-	if (!element) throw Error(selector);
-	return element;
-}
 const seed = get<HTMLInputElement>("#seed");
 const undo = get<HTMLButtonElement>("#undo");
 const previousSeeds: string[] = [];
@@ -30,27 +30,8 @@ const swatches = [get(".swatches"), get(".wallpaper-picker")].flatMap(
 			return { button, role };
 		}),
 );
-const titles =
-	"lord lady prince princess duke duchess king queen earl baron count countess sir dame knight squire mage jester wizard witch bard rogue ranger druid monk cleric paladin scout herald page regent tsar".split(
-		" ",
-	);
-const foods =
-	"apple peach pear plum mango kiwi grape melon fig lime lemon berry cherry olive pickle carrot onion bean potato corn taco pizza toast bagel muffin waffle cookie donut cake pie cheese noodle".split(
-		" ",
-	);
-const animals =
-	"fox wolf bear hare otter badger moose deer cat dog mouse rat panda koala tiger lion raven owl duck goose hawk swan frog toad newt snake shark whale squid crab moth bee".split(
-		" ",
-	);
-
-function pick(words: string[]) {
-	return words[Math.floor(Math.random() * words.length)];
-}
-function random() {
-	return `${pick(titles)}-${pick(Math.random() < 0.5 ? foods : animals)}`;
-}
 const sharedSeed = new URLSearchParams(location.search).get("seed");
-seed.value = sharedSeed?.slice(0, 128) ?? random();
+seed.value = sharedSeed?.slice(0, 128) ?? randomSeed();
 // Set here so it never shows while the page loads.
 seed.placeholder = "type a name";
 let icon = crest(seed.value);
@@ -59,17 +40,6 @@ let selected: (typeof roles)[number] | undefined;
 systemDark.onchange = updateBackground;
 const root = document.documentElement;
 qsSnap();
-async function copy(label: HTMLElement, value: string, caption: string) {
-	try {
-		await navigator.clipboard.writeText(value);
-		label.textContent = "copied";
-		setTimeout(() => {
-			label.textContent = caption;
-		}, 1000);
-	} catch {
-		window.prompt("copy", value);
-	}
-}
 function currentBackground() {
 	return selected ?? (systemDark.matches ? "shadow" : "accent");
 }
@@ -89,6 +59,8 @@ function updateBackground() {
 }
 const portrait = matchMedia("(orientation: portrait)");
 const wallpaper = get<HTMLImageElement>(".screen img");
+const showSeed = get<HTMLInputElement>("#show-seed");
+showSeed.onchange = updateWallpaper;
 let wallVisible = false;
 new IntersectionObserver(([entry]) => {
 	wallVisible = entry.isIntersecting;
@@ -107,7 +79,14 @@ function updateWallpaper() {
 			: role === "shadow"
 				? { ...palette, ink: palette.shadow, shadow: palette.ink }
 				: palette;
-	const square = background(colors, pixels, light);
+	const caption = showSeed.checked ? seed.value.trim() : "";
+	const square = background(
+		colors,
+		pixels,
+		light,
+		caption || undefined,
+		data.fonts["5x12"],
+	);
 	const [width, height] = portrait.matches ? [108, 192] : [192, 108];
 	const crop = [];
 	for (let y = 0; y < height; y++) {
@@ -170,10 +149,13 @@ function render() {
 	});
 	draw(mini, icon.pixels, 32);
 	get("#name").textContent = seed.value;
+	const name = seed.value.toWellFormed();
+	get(".badge").hidden = !name.trim();
+	if (name.trim()) renderFigure("badge", badge(icon, name, 1), name);
 }
 function roll() {
-	let next = random();
-	while (next === seed.value) next = random();
+	let next = randomSeed();
+	while (next === seed.value) next = randomSeed();
 	previousSeeds.push(seed.value);
 	if (previousSeeds.length > 50) previousSeeds.shift();
 	undo.disabled = false;

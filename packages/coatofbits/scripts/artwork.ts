@@ -74,7 +74,7 @@ export function glyphs(source: string): Font {
 	for (const block of source.split("STARTCHAR ")) {
 		const code = Number(block.match(/ENCODING (\d+)/)?.[1]);
 		const letter = String.fromCharCode(code);
-		if (!/^[a-z0-9-]$/.test(letter)) continue;
+		if (!/^[ -~]$/.test(letter)) continue;
 		const box = block.match(/BBX (\d+) (\d+) (-?\d+) (-?\d+)/);
 		if (!box) continue;
 		const [, w, h, left, bottom] = box.map(Number);
@@ -87,9 +87,9 @@ export function glyphs(source: string): Font {
 		}
 		letters[letter] = pixels;
 	}
-	if (!width || width > 8 || !height || Object.keys(letters).length !== 37)
+	if (!width || width > 8 || !height || Object.keys(letters).length !== 95)
 		throw Error(
-			"Expected a fixed-width BDF up to 8 pixels wide with a-z, digits and hyphen",
+			"Expected a fixed-width BDF up to 8 pixels wide with every printable ASCII character",
 		);
 	return { width, height, letters };
 }

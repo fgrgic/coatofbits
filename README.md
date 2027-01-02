@@ -31,12 +31,32 @@ const shield = crest(seed, { color: "#eb6039", emblem: "skull" });
 
 Changing the color keeps the artwork and harmony. The accent may be lighter, darker or less saturated than the input.
 
+Use `palette` to share colors between seeds:
+
+```ts
+crest("my-repo v0.1", { palette: "my-repo" });
+crest("my-repo v0.2", { palette: "my-repo" });
+```
+
+Use `.svg(10)` in place of `.png(10)` for an SVG string.
+
 ## Wallpaper and terminal
 
 ```ts
 const desktop = await shield.wallpaper({ name: "Princess Donut" }).png(10);
 console.log(shield.terminal().join("\n"));
 ```
+
+## Image URLs
+
+Use a crest or README badge without installing anything.
+
+```md
+![crest](https://coatofbits.com/v0/crest/princess-donut.png?scale=4)
+![my-repo v0.1](https://coatofbits.com/v0/badge/my-repo%20v0.1.svg?palette=my-repo&emblem=ghost)
+```
+
+See the [API page](https://coatofbits.com/api) for every option. Crests may change while the API is `v0`.
 
 ## More control
 
@@ -50,4 +70,4 @@ See the [contributing guide](https://github.com/fgrgic/coatofbits/blob/main/CONT
 
 ## License
 
-[MIT](https://github.com/fgrgic/coatofbits/blob/main/LICENSE.md)
+[MIT](https://github.com/fgrgic/coatofbits/blob/main/LICENSE.md). Wallpaper captions use [Quanta Strike](https://dithernaut.com) under the [SIL Open Font License](https://github.com/fgrgic/coatofbits/blob/main/packages/coatofbits/OFL.txt).

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>api | coat of bits</title>
+        <meta
+            name="description"
+            content="Add a pixel art crest or badge to any README with one image URL. Free, no account."
+        />
+        <link rel="canonical" href="https://coatofbits.com/api" />
+        <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+    </head>
+    <body>
+        <link rel="stylesheet" href="./site.css" />
+        <main class="docs" data-qs-snap>
+            <header>
+                <h1><a href="/">coat of bits</a></h1>
+                <nav data-qs-snap>
+                    <a href="https://github.com/fgrgic/coatofbits">github</a>
+                </nav>
+            </header>
+
+            <div class="bar">
+                <input
+                    data-qs-snap
+                    id="seed"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    type="text"
+                    aria-label="seed"
+                    maxlength="128"
+                    spellcheck="false"
+                /><button type="button" id="dice">random</button>
+            </div>
+            <figure>
+                <div class="images">
+                    <img alt="" id="crest" data-qs-snap />
+                </div>
+                <div class="url">
+                    <div class="actions">
+                        <button
+                            type="button"
+                            id="copy-crest-url"
+                            aria-live="polite"
+                        >
+                            copy url
+                        </button>
+                        <button
+                            type="button"
+                            id="copy-crest-markdown"
+                            aria-live="polite"
+                        >
+                            copy markdown
+                        </button>
+                    </div>
+                    <code id="crest-url"></code>
+                </div>
+            </figure>
+
+            <h2>on a badge</h2>
+            <p>the crest with its name next to it. made for readmes.</p>
+            <figure>
+                <div class="images">
+                    <img alt="" id="badge" data-qs-snap />
+                </div>
+                <div class="url">
+                    <div class="actions">
+                        <button
+                            type="button"
+                            id="copy-badge-url"
+                            aria-live="polite"
+                        >
+                            copy url
+                        </button>
+                        <button
+                            type="button"
+                            id="copy-badge-markdown"
+                            aria-live="polite"
+                        >
+                            copy markdown
+                        </button>
+                    </div>
+                    <code id="badge-url"></code>
+                </div>
+            </figure>
+
+            <h2>make a matching set</h2>
+            <p>
+                share a palette and emblem between seeds. the rest still
+                changes, so each one stays unique. good for teams, projects or
+                releases.
+            </p>
+            <figure>
+                <div class="images">
+                    <img alt="" data-suffix="web" data-qs-snap />
+                    <img alt="" data-suffix="docs" data-qs-snap />
+                </div>
+                <div class="url">
+                    <div class="actions">
+                        <button type="button" id="copy-set" aria-live="polite">
+                            copy url
+                        </button>
+                    </div>
+                    <code id="set-url"></code>
+                </div>
+            </figure>
+
+            <h2>options</h2>
+            <dl>
+                <dt>scale</dt>
+                <dd>1 to 16. starts at 1.</dd>
+                <dt>color</dt>
+                <dd>
+                    hex without the #. add palette to match the other colors
+                    too.
+                </dd>
+                <dt>palette</dt>
+                <dd>any text. the same text gives the same colors.</dd>
+                <dt>inverted</dt>
+                <dd>true or false. swaps the pattern colors.</dd>
+                <dt>png</dt>
+                <dd>crests only. swap .svg for .png.</dd>
+                <dt>emblem</dt>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="emblems"></span>
+                    </details>
+                </dd>
+                <dt>pattern</dt>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="patterns"></span>
+                    </details>
+                </dd>
+                <dt>shield</dt>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="shields"></span>
+                    </details>
+                </dd>
+                <dt>ornament</dt>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="ornaments"></span>
+                    </details>
+                </dd>
+            </dl>
+
+            <p>
+                building a picker? use the
+                <a href="https://www.npmjs.com/package/coatofbits"
+                    >npm package</a
+                >.
+            </p>
+
+            <h2>good to know</h2>
+            <p>
+                this is v0. new artwork can change which crest a seed gives.
+                from v1 on, a seed keeps its parts and colors.
+            </p>
+            <p>
+                seeds can have up to 128 characters. write a space as %20.
+                badges draw letters outside plain ascii as a question mark.
+            </p>
+        </main>
+        <script type="module" src="./api.ts"></script>
+    </body>
+</html>

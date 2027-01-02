@@ -31,7 +31,8 @@
 		}
 	},
 	"files": [
-		"dist"
+		"dist",
+		"OFL.txt"
 	],
 	"scripts": {
 		"generate": "bun scripts/generate.ts",

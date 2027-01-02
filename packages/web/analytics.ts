@@ -4,7 +4,7 @@ export function track(event?: EventName) {
 	if (location.hostname !== "coatofbits.com") return;
 
 	const params = new URLSearchParams({
-		p: event ?? "/",
+		p: event ?? location.pathname,
 		rnd: String(Math.random()),
 	});
 	if (event) params.set("e", "1");

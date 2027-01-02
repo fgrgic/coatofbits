@@ -95,6 +95,20 @@ test("every wallpaper uses only the four palette colors", () => {
 	}
 });
 
+test("captions accept any text and stay inside a landscape crop", () => {
+	const icon = crest("seed");
+	const draw = (name?: string) => icon.wallpaper({ name }).pixels;
+	expect(draw("Zoë 🦊")).toEqual(draw("Zo? ?"));
+	expect(draw("Princess Donut")).not.toEqual(draw("princess donut"));
+	const plain = draw();
+	for (const name of ["a".repeat(128), "W ".repeat(64), "ab-".repeat(42)]) {
+		const pixels = draw(name);
+		expect(pixels).toHaveLength(40000);
+		expect(pixels.slice(0, 46 * 200)).toEqual(plain.slice(0, 46 * 200));
+		expect(pixels.slice(154 * 200)).toEqual(plain.slice(154 * 200));
+	}
+});
+
 test("the vignette reaches all four edges symmetrically", () => {
 	const palette = createPalette("eb6039");
 	const pixels = wallpaper([], palette);
@@ -218,7 +232,6 @@ test("invalid input gives a clear error", () => {
 		expect(() => crest("seed", options)).toThrow("Unknown artwork");
 	expect(() => crest("seed", { pattern: "nope" })).toThrow("Unknown pattern");
 	expect(() => crest("seed", { color: "red" })).toThrow("six-digit hex");
-	expect(() => crest("seed").wallpaper({ name: "Not Valid" })).toThrow("name");
 	expect(() => createPalette("red")).toThrow("six-digit hex");
 });
 

@@ -6,8 +6,8 @@
 	],
 	"scripts": {
 		"build": "bun run --filter coatofbits build",
-		"dev": "bun --port 5174 --hot packages/web/index.html",
-		"build:web": "bun build packages/web/index.html --outdir dist --chunk-naming [name].[ext] --asset-naming [name].[ext] && cp packages/web/social.png packages/web/robots.txt dist/",
+		"dev": "bun --port 5174 --hot packages/web/index.html packages/web/api.html",
+		"build:web": "bun build packages/web/index.html packages/web/api.html --outdir dist --chunk-naming [name].[ext] --asset-naming [name].[ext] && cp packages/web/social.png packages/web/robots.txt dist/",
 		"preview": "bun packages/coatofbits/preview/server.ts",
 		"test": "bun test",
 		"typecheck": "tsc --noEmit -p packages/coatofbits && tsc -p packages/web",
