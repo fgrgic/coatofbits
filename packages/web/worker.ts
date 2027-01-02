@@ -41,8 +41,8 @@ function optionsFrom(params: URLSearchParams): CrestOptions {
 	return options;
 }
 
-function scaleFrom(params: URLSearchParams, fallback: number) {
-	const scale = Number(params.get("scale") ?? fallback);
+function scaleFrom(params: URLSearchParams) {
+	const scale = Number(params.get("scale") ?? 1);
 	if (!Number.isInteger(scale) || scale < 1 || scale > maxScale)
 		throw new BadRequest(`scale must be a whole number from 1 to ${maxScale}`);
 	return scale;
@@ -81,13 +81,12 @@ export default {
 		try {
 			const seed = seedFrom(path);
 			const icon = crest(seed, optionsFrom(searchParams));
+			const scale = scaleFrom(searchParams);
 			if (kind === "badge") {
 				if (!seed.trim())
 					throw new BadRequest("a badge needs at least one visible character");
-				const scale = scaleFrom(searchParams, 2);
 				return respond(badge(icon, seed, scale), "image/svg+xml");
 			}
-			const scale = scaleFrom(searchParams, 10);
 			return format === "png"
 				? respond(await icon.png(scale), "image/png")
 				: respond(icon.svg(scale), "image/svg+xml");

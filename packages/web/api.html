@@ -13,74 +13,149 @@
     </head>
     <body>
         <link rel="stylesheet" href="./site.css" />
-        <main class="docs">
+        <main class="docs" data-qs-snap>
             <header>
                 <h1><a href="/">coat of bits</a></h1>
-                <nav>
+                <nav data-qs-snap>
                     <a href="https://github.com/fgrgic/coatofbits">github</a>
                 </nav>
             </header>
-            <p>get a crest from a url. free, no account.</p>
 
-            <h2>crest</h2>
-            <p>just the shield, as svg or png.</p>
+            <div class="bar">
+                <input
+                    data-qs-snap
+                    id="seed"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    type="text"
+                    aria-label="seed"
+                    maxlength="128"
+                    spellcheck="false"
+                /><button type="button" id="dice">random</button>
+            </div>
             <figure>
-                <img alt="" data-src="/v0/crest/princess-donut.svg?scale=4" />
-                <code>https://coatofbits.com/v0/crest/princess-donut.svg?scale=4</code>
+                <div class="images">
+                    <img alt="" id="crest" data-qs-snap />
+                </div>
+                <div class="url">
+                    <div class="actions">
+                        <button
+                            type="button"
+                            id="copy-crest-url"
+                            aria-live="polite"
+                        >
+                            copy url
+                        </button>
+                        <button
+                            type="button"
+                            id="copy-crest-markdown"
+                            aria-live="polite"
+                        >
+                            copy markdown
+                        </button>
+                    </div>
+                    <code id="crest-url"></code>
+                </div>
             </figure>
 
-            <h2>badge</h2>
-            <p>the shield and its seed as text, as svg. made for readmes.</p>
+            <h2>on a badge</h2>
+            <p>the crest with its name next to it. made for readmes.</p>
             <figure>
-                <img alt="" data-src="/v0/badge/princess-donut.svg" />
-                <code>![princess-donut](https://coatofbits.com/v0/badge/princess-donut.svg)</code>
+                <div class="images">
+                    <img alt="" id="badge" data-qs-snap />
+                </div>
+                <div class="url">
+                    <div class="actions">
+                        <button
+                            type="button"
+                            id="copy-badge-url"
+                            aria-live="polite"
+                        >
+                            copy url
+                        </button>
+                        <button
+                            type="button"
+                            id="copy-badge-markdown"
+                            aria-live="polite"
+                        >
+                            copy markdown
+                        </button>
+                    </div>
+                    <code id="badge-url"></code>
+                </div>
             </figure>
 
-            <h2>one look for every version</h2>
+            <h2>make a matching set</h2>
             <p>
-                fix the parts you want to keep. the seed picks the rest, so each
-                version gets its own shield and ornament.
+                share a palette and emblem between seeds. the rest still
+                changes, so each one stays unique. good for teams, projects or
+                releases.
             </p>
             <figure>
-                <img
-                    alt=""
-                    data-src="/v0/badge/my-repo%20v0.1.svg?palette=my-repo&amp;emblem=ghost&amp;pattern=chequy&amp;inverted=false"
-                />
-                <img
-                    alt=""
-                    data-src="/v0/badge/my-repo%20v0.2.svg?palette=my-repo&amp;emblem=ghost&amp;pattern=chequy&amp;inverted=false"
-                />
-                <code>https://coatofbits.com/v0/badge/my-repo%20v0.1.svg?palette=my-repo&amp;emblem=ghost&amp;pattern=chequy&amp;inverted=false</code>
+                <div class="images">
+                    <img alt="" data-suffix="web" data-qs-snap />
+                    <img alt="" data-suffix="docs" data-qs-snap />
+                </div>
+                <div class="url">
+                    <div class="actions">
+                        <button type="button" id="copy-set" aria-live="polite">
+                            copy url
+                        </button>
+                    </div>
+                    <code id="set-url"></code>
+                </div>
             </figure>
 
             <h2>options</h2>
             <dl>
                 <dt>scale</dt>
+                <dd>1 to 16. starts at 1.</dd>
+                <dt>color</dt>
                 <dd>
-                    pixel size, from 1 to 16. crests start at 10, badges at 2.
+                    hex without the #. add palette to match the other colors
+                    too.
                 </dd>
                 <dt>palette</dt>
                 <dd>any text. the same text gives the same colors.</dd>
-                <dt>color</dt>
-                <dd>
-                    base color as hex without the #, such as eb6039. add palette
-                    to keep the other colors the same too.
-                </dd>
                 <dt>inverted</dt>
-                <dd>true or false. swaps the two pattern colors.</dd>
+                <dd>true or false. swaps the pattern colors.</dd>
+                <dt>png</dt>
+                <dd>crests only. swap .svg for .png.</dd>
                 <dt>emblem</dt>
-                <dd id="emblems"></dd>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="emblems"></span>
+                    </details>
+                </dd>
                 <dt>pattern</dt>
-                <dd id="patterns"></dd>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="patterns"></span>
+                    </details>
+                </dd>
                 <dt>shield</dt>
-                <dd id="shields"></dd>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="shields"></span>
+                    </details>
+                </dd>
                 <dt>ornament</dt>
-                <dd id="ornaments"></dd>
+                <dd>
+                    <details>
+                        <summary>show names</summary>
+                        <span id="ornaments"></span>
+                    </details>
+                </dd>
             </dl>
 
             <p>
                 building a picker? use the
-                <a href="https://www.npmjs.com/package/coatofbits">npm package</a>.
+                <a href="https://www.npmjs.com/package/coatofbits"
+                    >npm package</a
+                >.
             </p>
 
             <h2>good to know</h2>

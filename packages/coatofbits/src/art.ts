@@ -103,14 +103,19 @@ export function background(
 	}
 	const { width, height, letters } = font;
 	const limit = Math.floor(80 / width);
-	const lines = [];
-	let rest = name;
+	const lines: string[] = [];
+	let rest = Array.from(name, (ch) => (letters[ch] ? ch : "?")).join("");
 	while (rest.length > limit) {
-		const cut = rest.lastIndexOf("-", limit - 1) + 1 || limit;
-		lines.push(rest.slice(0, cut));
+		const cut =
+			Math.max(rest.lastIndexOf("-", limit - 1), rest.lastIndexOf(" ", limit)) +
+				1 || limit;
+		lines.push(rest.slice(0, cut).trim());
 		rest = rest.slice(cut);
 	}
-	lines.push(rest);
+	lines.push(rest.trim());
+	// More lines would run off a landscape crop.
+	if (lines.length > 5)
+		lines.splice(4, Infinity, `${lines[4].slice(0, limit - 3)}...`);
 	const top = Math.floor((200 - 35 - lines.length * height) / 2);
 	drawIcon(top);
 	lines.forEach((line, j) => {

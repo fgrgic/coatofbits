@@ -120,7 +120,7 @@ export function crest(seed: string, options: CrestOptions = {}) {
 
 export type WallpaperOptions = {
 	background?: "ink" | "accent";
-	/** Caption under the crest: a-z, digits and hyphens. */
+	/** Caption under the crest, up to five lines. Draws "?" for characters outside printable ASCII. */
 	name?: string;
 };
 
@@ -130,7 +130,5 @@ export function wallpaper(
 	palette: Palette,
 	{ background: role = "ink", name }: WallpaperOptions = {},
 ): Image {
-	if (name !== undefined && !/^[a-z0-9-]*$/.test(name))
-		throw Error("A wallpaper name can use a-z, digits and hyphens");
-	return background(palette, icon, role === "accent", name, fonts["5x7"]);
+	return background(palette, icon, role === "accent", name, fonts["5x12"]);
 }

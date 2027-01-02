@@ -235,6 +235,28 @@ canvas {
 .wallpaper-picker button:where(:hover, :focus-visible) {
 	box-shadow: inset 0 0 0 var(--qs-px) currentColor;
 }
+.checkbox {
+	display: flex;
+	align-items: center;
+	gap: calc(3 * var(--qs-px));
+	min-height: calc(16 * var(--qs-px));
+	padding-inline: calc(4 * var(--qs-px));
+	background: var(--background);
+	cursor: pointer;
+}
+.checkbox :where(input) {
+	appearance: none;
+	width: calc(9 * var(--qs-px));
+	height: calc(9 * var(--qs-px));
+	margin: 0;
+	padding: calc(2 * var(--qs-px));
+	border: var(--qs-px) solid currentColor;
+	background: currentColor content-box;
+	cursor: pointer;
+}
+.checkbox input:not(:checked) {
+	background: none;
+}
 .wallpaper-actions .primary {
 	padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
 }
@@ -551,22 +573,77 @@ input::placeholder {
 	margin: 0 0 calc(6 * var(--qs-px));
 	overflow-wrap: anywhere;
 }
-.docs dt {
-	text-decoration: underline;
+.docs dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: calc(10 * var(--qs-px));
+	margin: 0;
 }
 .docs figure {
 	margin: 0;
-	padding: calc(6 * var(--qs-px));
+}
+.images {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: safe center;
+	gap: calc(8 * var(--qs-px)) calc(12 * var(--qs-px));
+	padding: calc(12 * var(--qs-px)) calc(6 * var(--qs-px));
+	overflow-x: auto;
+	background: var(--highlight);
+}
+.images img {
+	flex: none;
+	height: calc(32 * var(--qs-px));
+}
+.url {
+	padding: calc(4 * var(--qs-px)) calc(6 * var(--qs-px)) calc(6 * var(--qs-px));
+	background: var(--ink);
+	color: var(--highlight);
+}
+.docs .bar #seed {
+	flex: 1 1 0;
+}
+.docs .bar {
+	flex-wrap: nowrap;
+	margin-bottom: calc(6 * var(--qs-px));
+}
+.docs .actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 calc(10 * var(--qs-px));
+	margin-bottom: calc(2 * var(--qs-px));
+}
+.actions :where(button) {
+	justify-content: flex-start;
+	min-width: calc(48 * var(--qs-px));
+	min-height: round(up, 44px, var(--qs-px));
+	padding-inline: calc(4 * var(--qs-px));
+	margin-inline: calc(-4 * var(--qs-px));
+}
+.actions :where(button:is(:hover, :active)) {
 	background: var(--highlight);
 	color: var(--ink);
 }
-.docs figure img {
-	display: block;
-	max-width: 100%;
-	margin-bottom: calc(6 * var(--qs-px));
+.docs summary {
+	width: fit-content;
+	text-decoration: underline var(--qs-px);
+	text-underline-offset: calc(2 * var(--qs-px));
+	list-style: none;
+	cursor: pointer;
+}
+.docs summary::-webkit-details-marker {
+	display: none;
 }
 .docs code {
+	display: block;
 	font-family: "quanta-strike-10-mono", monospace;
 	overflow-wrap: anywhere;
 	user-select: all;
+}
+.docs code > span {
+	display: inline-block;
+	max-width: 100%;
+}
+.docs .quiet {
+	color: var(--accent);
 }

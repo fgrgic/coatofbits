@@ -189,7 +189,7 @@ async function load() {
 	options(ornament, list("ornaments"));
 	options(pattern, fields, "Quarterly");
 	const fonts = Object.keys(next.fonts).sort();
-	options(font, fonts, fonts.includes("5x7") ? "5x7" : fonts[0]);
+	options(font, fonts, fonts.includes("5x12") ? "5x12" : fonts[0]);
 	const initial = !data;
 	data = next;
 	images = decoded;

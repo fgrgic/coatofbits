@@ -70,4 +70,4 @@ See the [contributing guide](https://github.com/fgrgic/coatofbits/blob/main/CONT
 
 ## License
 
-[MIT](https://github.com/fgrgic/coatofbits/blob/main/LICENSE.md)
+[MIT](https://github.com/fgrgic/coatofbits/blob/main/LICENSE.md). Wallpaper captions use [Quanta Strike](https://dithernaut.com) under the [SIL Open Font License](https://github.com/fgrgic/coatofbits/blob/main/packages/coatofbits/OFL.txt).
