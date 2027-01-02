@@ -2,7 +2,7 @@
 
 # coat of bits
 
-![coatofbits v0.3.0](https://coatofbits.com/v0/badge/coatofbits.svg?palette=coatofbits&emblem=cherry&scale=2)
+![coatofbits](https://coatofbits.com/v0/badge/coat%20of%20bits.svg?palette=coatofbits&emblem=cherry&scale=2)
 
 Turn any text into a pixel art crest. Works in browsers, Node and Bun.
 
@@ -55,8 +55,12 @@ Use a crest or README badge without installing anything.
 
 ```md
 ![crest](https://coatofbits.com/v0/crest/princess-donut.png?scale=4)
-![my-repo v0.1](https://coatofbits.com/v0/badge/my-repo%20v0.1.svg?palette=my-repo&emblem=ghost)
+![my-repo v0.1](https://coatofbits.com/v0/badge/my-repo%20v0.1.svg?palette=my-repo&emblem=ghost&scale=2)
 ```
+
+- Put any text before `.svg`. Write a space as `%20`.
+- Use `scale` to change the size, from 1 to 16.
+- Reuse `palette` and `emblem` to make a matching set, such as one badge per release.
 
 See the [API page](https://coatofbits.com/api) for every option. Crests may change while the API is `v0`.
 
