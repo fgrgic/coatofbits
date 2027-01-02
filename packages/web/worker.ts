@@ -1,4 +1,5 @@
 import { type CrestOptions, crest, parts } from "../coatofbits/src";
+import { badge } from "./badge";
 
 const choices = {
 	emblem: parts.emblems,
@@ -11,6 +12,12 @@ const maxLength = 128;
 const maxScale = 16;
 
 class BadRequest extends Error {}
+
+function checkLength(name: string, text: string) {
+	if (text.length > maxLength)
+		throw new BadRequest(`${name} can have up to ${maxLength} characters`);
+	return text;
+}
 
 function optionsFrom(params: URLSearchParams): CrestOptions {
 	const options: Record<string, string | boolean> = {};
@@ -29,11 +36,13 @@ function optionsFrom(params: URLSearchParams): CrestOptions {
 			);
 		options.color = color;
 	}
+	const palette = params.get("palette");
+	if (palette !== null) options.palette = checkLength("palette", palette);
 	return options;
 }
 
-function scaleFrom(params: URLSearchParams) {
-	const scale = Number(params.get("scale") ?? 10);
+function scaleFrom(params: URLSearchParams, fallback: number) {
+	const scale = Number(params.get("scale") ?? fallback);
 	if (!Number.isInteger(scale) || scale < 1 || scale > maxScale)
 		throw new BadRequest(`scale must be a whole number from 1 to ${maxScale}`);
 	return scale;
@@ -46,46 +55,7 @@ function seedFrom(path: string) {
 	} catch {
 		throw new BadRequest("seed is not valid URL encoding");
 	}
-	if (seed.length > maxLength)
-		throw new BadRequest(`seed can have up to ${maxLength} characters`);
-	return seed;
-}
-
-function paths(pixels: string[]) {
-	const shapes = new Map<string, string>();
-	for (let i = 0; i < pixels.length; ) {
-		const color = pixels[i];
-		const start = i;
-		do i++;
-		while (i % 32 && pixels[i] === color);
-		if (!color) continue;
-		const run = `M${start % 32} ${Math.floor(start / 32)}h${i - start}v1h-${i - start}z`;
-		shapes.set(color, (shapes.get(color) ?? "") + run);
-	}
-	return Array.from(
-		shapes,
-		([color, d]) => `<path fill="${color}" d="${d}"/>`,
-	).join("");
-}
-
-function escapeXml(text: string) {
-	return text
-		.toWellFormed()
-		.replace(/[\p{Cc}\uFFFE\uFFFF]/gu, "")
-		.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-}
-
-function crestSvg(icon: ReturnType<typeof crest>, scale: number) {
-	const size = 32 * scale;
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32" shape-rendering="crispEdges">${paths(icon.pixels)}</svg>`;
-}
-
-function badgeSvg(icon: ReturnType<typeof crest>, label: string) {
-	const { ink, highlight } = icon.palette;
-	const textWidth = Array.from(label).length * 7;
-	const width = textWidth + 52;
-	const text = escapeXml(label);
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="32" viewBox="0 0 ${width} 32" role="img" aria-label="${text}"><path fill="${ink}" d="M16 6h${width - 16}v20h-${width - 16}z"/><g shape-rendering="crispEdges">${paths(icon.pixels)}</g><text x="42" y="20" fill="${highlight}" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" textLength="${textWidth}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">${text}</text></svg>`;
+	return checkLength("seed", seed);
 }
 
 function respond(body: BodyInit, type: string, status = 200) {
@@ -105,22 +75,22 @@ export default {
 	async fetch(request: Request) {
 		const { pathname, searchParams } = new URL(request.url);
 		const [, kind, path, format] =
-			pathname.match(/^\/v1\/(crest|badge)\/(.+)\.(png|svg)$/) ?? [];
+			pathname.match(/^\/v0\/(crest|badge)\/(.+)\.(png|svg)$/) ?? [];
 		if (!kind || (kind === "badge" && format === "png"))
 			return respond("Not found", "text/plain; charset=utf-8", 404);
 		try {
 			const seed = seedFrom(path);
 			const icon = crest(seed, optionsFrom(searchParams));
 			if (kind === "badge") {
-				const label = searchParams.get("label") ?? seed;
-				if (label.length > maxLength)
-					throw new BadRequest(`label can have up to ${maxLength} characters`);
-				return respond(badgeSvg(icon, label), "image/svg+xml");
+				if (!seed.trim())
+					throw new BadRequest("a badge needs at least one visible character");
+				const scale = scaleFrom(searchParams, 2);
+				return respond(badge(icon, seed, scale), "image/svg+xml");
 			}
-			const scale = scaleFrom(searchParams);
+			const scale = scaleFrom(searchParams, 10);
 			return format === "png"
 				? respond(await icon.png(scale), "image/png")
-				: respond(crestSvg(icon, scale), "image/svg+xml");
+				: respond(icon.svg(scale), "image/svg+xml");
 		} catch (error) {
 			if (!(error instanceof BadRequest)) throw error;
 			return respond(error.message, "text/plain; charset=utf-8", 400);

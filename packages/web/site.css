@@ -536,3 +536,37 @@ input::placeholder {
 	color: var(--background);
 	outline-offset: calc(-2 * var(--qs-px));
 }
+.docs {
+	width: min(960px, 100% - 32px);
+	margin: auto;
+	padding: 24px 0 calc(32 * var(--qs-px));
+	line-height: 1.4;
+}
+.docs h2 {
+	text-align: left;
+	margin: calc(20 * var(--qs-px)) 0 calc(4 * var(--qs-px));
+}
+.docs p,
+.docs dd {
+	margin: 0 0 calc(6 * var(--qs-px));
+	overflow-wrap: anywhere;
+}
+.docs dt {
+	text-decoration: underline;
+}
+.docs figure {
+	margin: 0;
+	padding: calc(6 * var(--qs-px));
+	background: var(--highlight);
+	color: var(--ink);
+}
+.docs figure img {
+	display: block;
+	max-width: 100%;
+	margin-bottom: calc(6 * var(--qs-px));
+}
+.docs code {
+	font-family: "quanta-strike-10-mono", monospace;
+	overflow-wrap: anywhere;
+	user-select: all;
+}

@@ -31,6 +31,15 @@ const shield = crest(seed, { color: "#eb6039", emblem: "skull" });
 
 Changing the color keeps the artwork and harmony. The accent may be lighter, darker or less saturated than the input.
 
+Use `palette` to share colors between seeds:
+
+```ts
+crest("my-repo v0.1", { palette: "my-repo" });
+crest("my-repo v0.2", { palette: "my-repo" });
+```
+
+Use `.svg(10)` in place of `.png(10)` for an SVG string.
+
 ## Wallpaper and terminal
 
 ```ts
@@ -40,14 +49,14 @@ console.log(shield.terminal().join("\n"));
 
 ## Image URLs
 
-Use a crest or badge without installing anything.
+Use a crest or README badge without installing anything.
 
 ```md
-![crest](https://coatofbits.com/v1/crest/princess-donut.png?scale=4)
-![badge](https://coatofbits.com/v1/badge/my-repo-v0.1.svg?emblem=ghost&label=my-repo)
+![crest](https://coatofbits.com/v0/crest/princess-donut.png?scale=4)
+![my-repo v0.1](https://coatofbits.com/v0/badge/my-repo%20v0.1.svg?palette=my-repo&emblem=ghost)
 ```
 
-The seed is the file name. Crests come as `.png` or `.svg`, badges as `.svg`. Add `color`, `emblem`, `shield`, `ornament`, `pattern` or `inverted` to fix a part. Write colors without `#`. Crests also take `scale` from 1 to 16, and badges take `label`.
+See the [API page](https://coatofbits.com/api) for every option. Crests may change while the API is `v0`.
 
 ## More control
 

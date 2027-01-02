@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>api | coat of bits</title>
+        <meta
+            name="description"
+            content="Add a pixel art crest or badge to any README with one image URL. Free, no account."
+        />
+        <link rel="canonical" href="https://coatofbits.com/api" />
+        <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+    </head>
+    <body>
+        <link rel="stylesheet" href="./site.css" />
+        <main class="docs">
+            <header>
+                <h1><a href="/">coat of bits</a></h1>
+                <nav>
+                    <a href="https://github.com/fgrgic/coatofbits">github</a>
+                </nav>
+            </header>
+            <p>get a crest from a url. free, no account.</p>
+
+            <h2>crest</h2>
+            <p>just the shield, as svg or png.</p>
+            <figure>
+                <img alt="" data-src="/v0/crest/princess-donut.svg?scale=4" />
+                <code>https://coatofbits.com/v0/crest/princess-donut.svg?scale=4</code>
+            </figure>
+
+            <h2>badge</h2>
+            <p>the shield and its seed as text, as svg. made for readmes.</p>
+            <figure>
+                <img alt="" data-src="/v0/badge/princess-donut.svg" />
+                <code>![princess-donut](https://coatofbits.com/v0/badge/princess-donut.svg)</code>
+            </figure>
+
+            <h2>one look for every version</h2>
+            <p>
+                fix the parts you want to keep. the seed picks the rest, so each
+                version gets its own shield and ornament.
+            </p>
+            <figure>
+                <img
+                    alt=""
+                    data-src="/v0/badge/my-repo%20v0.1.svg?palette=my-repo&amp;emblem=ghost&amp;pattern=chequy&amp;inverted=false"
+                />
+                <img
+                    alt=""
+                    data-src="/v0/badge/my-repo%20v0.2.svg?palette=my-repo&amp;emblem=ghost&amp;pattern=chequy&amp;inverted=false"
+                />
+                <code>https://coatofbits.com/v0/badge/my-repo%20v0.1.svg?palette=my-repo&amp;emblem=ghost&amp;pattern=chequy&amp;inverted=false</code>
+            </figure>
+
+            <h2>options</h2>
+            <dl>
+                <dt>scale</dt>
+                <dd>
+                    pixel size, from 1 to 16. crests start at 10, badges at 2.
+                </dd>
+                <dt>palette</dt>
+                <dd>any text. the same text gives the same colors.</dd>
+                <dt>color</dt>
+                <dd>
+                    base color as hex without the #, such as eb6039. add palette
+                    to keep the other colors the same too.
+                </dd>
+                <dt>inverted</dt>
+                <dd>true or false. swaps the two pattern colors.</dd>
+                <dt>emblem</dt>
+                <dd id="emblems"></dd>
+                <dt>pattern</dt>
+                <dd id="patterns"></dd>
+                <dt>shield</dt>
+                <dd id="shields"></dd>
+                <dt>ornament</dt>
+                <dd id="ornaments"></dd>
+            </dl>
+
+            <h2>good to know</h2>
+            <p>
+                this is v0. new artwork can change which crest a seed gives.
+                from v1 on, a seed keeps its parts and colors.
+            </p>
+            <p>
+                seeds can have up to 128 characters. write a space as %20.
+                badges draw letters outside plain ascii as a question mark.
+            </p>
+        </main>
+        <script type="module" src="./api.ts"></script>
+    </body>
+</html>

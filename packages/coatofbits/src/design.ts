@@ -13,6 +13,7 @@ import data from "./art.json";
 import { createPalette, varianceFor } from "./palette.js";
 import { png } from "./png.js";
 import { sha256 } from "./sha256.js";
+import { svg } from "./svg.js";
 import { terminal } from "./terminal.js";
 
 const layers: Record<string, Record<string, string>> = data.layers;
@@ -40,7 +41,12 @@ export type Design = {
 	inverted: boolean;
 };
 
-export type CrestOptions = Partial<Design> & { color?: string };
+export type CrestOptions = Partial<Design> & {
+	/** Base color as a six-digit hex value. */
+	color?: string;
+	/** Text that picks the colors, so different seeds can share them. */
+	palette?: string;
+};
 
 export function designFor(text: string, options: CrestOptions = {}): Design {
 	const pick = (key: string, count: number) =>
@@ -76,7 +82,11 @@ function layer(kind: string, name: string): Pixels {
 }
 
 function image(pixels: Image) {
-	return { pixels, png: (scale?: number) => png(pixels, scale) };
+	return {
+		pixels,
+		png: (scale?: number) => png(pixels, scale),
+		svg: (scale?: number) => svg(pixels, scale),
+	};
 }
 
 /** Generates a 32×32 crest. The seed picks every part you leave out. */
@@ -84,8 +94,9 @@ export function crest(seed: string, options: CrestOptions = {}) {
 	const design = designFor(seed, options);
 	const field = fields[fieldNames.indexOf(design.pattern)];
 	if (!field) throw Error(`Unknown pattern: ${design.pattern}`);
-	const variance = varianceFor(seed);
-	const palette = createPalette(options.color ?? colorFor(seed), variance);
+	const source = options.palette ?? seed;
+	const variance = varianceFor(source);
+	const palette = createPalette(options.color ?? colorFor(source), variance);
 	const pixels = colorize(
 		compose(
 			layer("ornaments", `ornament-${design.ornament}`),
