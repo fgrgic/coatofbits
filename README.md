@@ -2,7 +2,7 @@
 
 # coat of bits
 
-![coat of bits](https://coatofbits.com/v0/badge/coat%20of%20bits.svg?scale=2)
+![coatofbits v0.3.0](https://coatofbits.com/v0/badge/coatofbits.svg?palette=coatofbits&emblem=cherry&scale=2)
 
 Turn any text into a pixel art crest. Works in browsers, Node and Bun.
 
