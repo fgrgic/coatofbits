@@ -3,8 +3,10 @@ import { crest } from "../coatofbits/src";
 import { background } from "../coatofbits/src/art";
 import data from "../coatofbits/src/art.json";
 import { track } from "./analytics";
+import { badge } from "./badge";
 import { copy, get } from "./dom";
 import { avatarPng, motd, motdFile, paletteFile, roles } from "./export";
+import { renderFigure } from "./figure";
 import { download, draw, png } from "./image";
 import { randomSeed } from "./random-seed";
 
@@ -147,6 +149,9 @@ function render() {
 	});
 	draw(mini, icon.pixels, 32);
 	get("#name").textContent = seed.value;
+	const name = seed.value.toWellFormed();
+	get(".badge").hidden = !name.trim();
+	if (name.trim()) renderFigure("badge", badge(icon, name, 1), name);
 }
 function roll() {
 	let next = randomSeed();

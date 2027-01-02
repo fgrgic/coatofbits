@@ -76,6 +76,7 @@ header nav,
 }
 header {
 	justify-content: space-between;
+	line-height: 1;
 	margin-bottom: 18px;
 }
 header nav {
@@ -351,6 +352,19 @@ canvas {
 		grid-template-columns: repeat(2, 1fr);
 	}
 }
+.badge {
+	width: min(960px, 100% - 32px);
+	margin: 0 auto;
+	padding-bottom: calc(32 * var(--qs-px));
+}
+.badge p {
+	margin: calc(8 * var(--qs-px)) 0 0;
+	text-align: center;
+}
+.badge p a {
+	text-decoration: underline var(--qs-px);
+	text-underline-offset: calc(2 * var(--qs-px));
+}
 .terminal {
 	align-content: center;
 	min-height: 100svh;
@@ -579,7 +593,7 @@ input::placeholder {
 	column-gap: calc(10 * var(--qs-px));
 	margin: 0;
 }
-.docs figure {
+figure {
 	margin: 0;
 }
 .images {
@@ -599,6 +613,7 @@ input::placeholder {
 	padding: calc(4 * var(--qs-px)) calc(6 * var(--qs-px)) calc(6 * var(--qs-px));
 	background: var(--ink);
 	color: var(--highlight);
+	line-height: 1.4;
 }
 .docs .bar #seed {
 	flex: 1 1 0;
@@ -607,7 +622,7 @@ input::placeholder {
 	flex-wrap: nowrap;
 	margin-bottom: calc(6 * var(--qs-px));
 }
-.docs .actions {
+.actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 calc(10 * var(--qs-px));
@@ -634,16 +649,16 @@ input::placeholder {
 .docs summary::-webkit-details-marker {
 	display: none;
 }
-.docs code {
+.url code {
 	display: block;
 	font-family: "quanta-strike-10-mono", monospace;
 	overflow-wrap: anywhere;
 	user-select: all;
 }
-.docs code > span {
+.url code > span {
 	display: inline-block;
 	max-width: 100%;
 }
-.docs .quiet {
+.quiet {
 	color: var(--accent);
 }
