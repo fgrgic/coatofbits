@@ -30,7 +30,7 @@ This step is optional. It gives each version its own badge. Set `v` to the versi
 
 ```sh
 v=0.3.0
-gh release create "coatofbits@$v" --verify-tag --title "v$v" --notes "![coat of bits v$v](https://coatofbits.com/v0/badge/coat%20of%20bits%20v$v.svg?palette=coatofbits&emblem=cherry&scale=2)
+gh release create "coatofbits@$v" --verify-tag --title "v$v" --notes '!'"[coat of bits v$v](https://coatofbits.com/v0/badge/coat%20of%20bits%20v$v.svg?palette=coatofbits&emblem=cherry&scale=2)
 
 See the [changelog](https://github.com/fgrgic/coatofbits/blob/main/packages/coatofbits/CHANGELOG.md)."
 ```
