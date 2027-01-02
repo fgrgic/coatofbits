@@ -1,5 +1,16 @@
 # coatofbits
 
+## 0.3.0
+
+### Minor Changes
+
+- 149802d: Draw wallpaper captions in Quanta Strike and accept any text as `name`. Captions take up to five lines.
+- 149802d: Add `svg()` export and a `palette` option that lets different seeds share their colors.
+
+### Patch Changes
+
+- 8b06571: add two new shields
+
 ## 0.2.1
 
 ### Patch Changes
