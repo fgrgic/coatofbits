@@ -250,8 +250,9 @@ canvas {
 	width: calc(9 * var(--qs-px));
 	height: calc(9 * var(--qs-px));
 	margin: 0;
-	padding: calc(2 * var(--qs-px));
+	padding: var(--qs-px);
 	border: var(--qs-px) solid currentColor;
+	border-radius: 0;
 	background: currentColor content-box;
 	cursor: pointer;
 }
@@ -260,6 +261,25 @@ canvas {
 }
 .wallpaper-actions .primary {
 	padding: calc(3 * var(--qs-px)) calc(6 * var(--qs-px));
+}
+@media (max-width: 680px) {
+	.wallpaper-actions {
+		position: static;
+		justify-content: space-between;
+		padding: calc(8 * var(--qs-px)) 16px calc(24 * var(--qs-px));
+	}
+	.wallpaper-picker button {
+		width: calc(16 * var(--qs-px));
+		min-height: calc(16 * var(--qs-px));
+	}
+	.wallpaper-actions .checkbox {
+		min-height: 44px;
+		padding-inline: 0;
+	}
+	.wallpaper-actions .primary {
+		flex: 1 0 100%;
+		min-height: 44px;
+	}
 }
 
 .palette {
